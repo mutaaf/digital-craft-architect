@@ -52,6 +52,52 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'ai-pool-service-voice-reminder-calls-2026',
+    title: 'AI Voice Reminders for Pool Service: Keeping Routes Full',
+    description: 'Pool service runs on recurring visits, but reminder calls for openings, closings, and chemical checks eat office time. See how AI voice handles them.',
+    date: '2026-11-30',
+    author: 'DigitalCraft AI',
+    readTime: '5 min read',
+    tags: ['Pool Service', 'Voice AI', 'Home Services'],
+    content: `
+<p>A pool service business is a subscription business wearing a trade uniform. The real money is not the one-time new install or the emergency leak repair. It is the recurring route: weekly cleanings, seasonal openings and closings, chemical balance checks.</p>
+
+<p>The problem is that recurring revenue depends on recurring reminders, and reminders are exactly the task that falls off the office's plate first. Someone has to call every customer on the route to confirm an opening date, check if last visit's chemical adjustment held, or rebook a skipped week. That someone usually has four other things to do, so the calls slip, and a slipped call this month is a cancelled contract next season.</p>
+
+<h2>Where the Calls Actually Go Missing</h2>
+
+<p>Walk through a typical week at a mid-sized pool service company. Spring opening season means calling every customer on last year's list to confirm they are still on the route and lock in a date. Fall means the same list again for closings and winterization. In between, routine stops sometimes need a follow-up call: a chemical reading was off, a filter needs replacing, a customer asked for a schedule change.</p>
+
+<p>None of these calls are complicated. They follow a script almost every time. But they are also the calls that get pushed to "after lunch" and then to tomorrow, because whoever answers the phone is also scheduling techs, ordering chlorine, and handling the customer standing at the counter.</p>
+
+<h2>What an AI Voice Agent Actually Does Here</h2>
+
+<p>An <a href="/homeservices/demo/voice-followup">AI voice agent</a> built for this makes the outbound calls your office does not get to. It works off your customer list and your season calendar: calling last year's opening customers in order, confirming the date, and locking it into your scheduling system without anyone picking up a phone.</p>
+
+<p>The conversation sounds like a person, because it is built around the same handful of questions your staff already asks. "We have you down for a pool opening the week of the fourteenth, does that still work?" If the customer wants to move the date, the AI captures the new one. If they want to cancel the service for the season, it logs that too and flags it for a human to follow up on, since a cancellation is worth a real conversation, not just a database update.</p>
+
+<p>The same system handles the quieter follow-up calls: a reminder that a filter is due for replacement, a check-in after a chemical adjustment to see if the water cleared up, a nudge to a customer who has gone two visits past their usual cadence without a call back. These are the calls that build retention, and they are also the calls that never happen when the phone is the bottleneck.</p>
+
+<h2>Why Voice Beats a Text Blast Here</h2>
+
+<p>Pool service customers are often older homeowners or second-home owners managing a property from a distance. A text about "confirming your Q2 service window" gets ignored or misread. A call that asks a plain question and waits for an answer gets a real response. Voice also catches the edge cases text cannot: a customer who says "actually, can you also look at the pump while you're out," which the AI logs as a note for the tech instead of losing it in an unread message.</p>
+
+<p>Run the arithmetic on your own route list. If confirming openings and closings for your customer base normally takes two office staff two full days each season, and a missed confirmation call costs you one skipped or lost contract, the math on getting ahead of that call list before the season starts is straightforward.</p>
+
+<h2>Starting Small</h2>
+
+<p>You do not need to automate every call type on day one. Most pool service companies start with seasonal opening and closing confirmations, since those are the highest volume and the most time-boxed. Once that is running cleanly, the same system extends to chemical check-ins and missed-visit rebooking.</p>
+
+<p>See the <a href="/ai-for-pool-service">AI tools built for pool service companies</a>, or try the <a href="/homeservices/demo">home services AI demos</a> to hear how the voice follow-up flow actually sounds on a call.</p>
+<hr />
+<div style="background: #f0f9ff; border-radius: 8px; padding: 20px; margin-top: 24px;">
+  <strong>Ready to stop chasing confirmation calls?</strong>
+  <p style="margin: 8px 0;">See how AI voice reminders keep your route full without adding office staff.</p>
+  <a href="https://calendly.com/mutaaf" target="_blank" rel="noopener noreferrer">Book a Free AI Audit</a> · <a href="/homeservices/demo">Try Our Live Demos</a>
+</div>
+`,
+  },
+  {
     slug: 'ai-salons-review-management-rebooking',
     title: 'Why Great Salons Still Have Empty Review Pages',
     description: 'Clients leave happy but rarely leave a review on their own. Here is how AI closes that gap right after the appointment, while the experience is fresh.',
