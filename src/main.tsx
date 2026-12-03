@@ -8,6 +8,7 @@ import { registerPwa } from './v3/pwa'
 import { initSentry } from './utils/sentry'
 import { isCTOHost } from './utils/hostVariant'
 import './utils/utmTracker'
+import { initBoxOfficeEvents } from './utils/boxoffice'
 
 // Which build is this? Shown in Sentry releases and on window.__DC_BUILD for support/debugging.
 const BUILD = { commit: __BUILD_COMMIT__, builtAt: __BUILD_TIME__, env: isBetaHost() ? 'beta' : import.meta.env.MODE };
@@ -20,6 +21,8 @@ initSentry(BUILD.env, BUILD.commit);
 if (location.pathname === '/' && new URLSearchParams(location.search).get('v') !== '2') {
   void (isCTOHost() ? import('./v3/Cto3') : import('./v3/Home3'));
 }
+
+initBoxOfficeEvents();
 
 createRoot(document.getElementById("root")!).render(<App />);
 

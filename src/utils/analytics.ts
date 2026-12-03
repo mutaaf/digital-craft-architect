@@ -1,6 +1,7 @@
 import { isBetaHost } from './beta';
 
 import React from 'react';
+import { boxofficeTrack } from './boxoffice';
 
 // Add window.gtag type definition
 declare global {
@@ -79,9 +80,16 @@ export const trackFormSubmission = (formName: string, label?: string): void => {
   trackEvent('form_submission', 'conversion', label || formName);
 };
 
+const NOT_A_CLICK = /_(shown|show|view|views|viewed|impression|impressions|dismiss|dismissed)$/;
+
 /** Track CTA clicks (Book a Call, Calendly) */
 export const trackCTAClick = (ctaName: string, location?: string): void => {
   trackEvent('cta_click', 'engagement', location ? `${ctaName} - ${location}` : ctaName);
+  // Many callers use this helper for impressions and dismissals too; Box Office
+  // only gets real presses, so its conversion counts are not inflated by views.
+  if (!NOT_A_CLICK.test(ctaName)) {
+    boxofficeTrack('cta_click', { cta: ctaName, ...(location ? { location } : {}) });
+  }
 };
 
 /** Track demo card clicks */
