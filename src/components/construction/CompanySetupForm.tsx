@@ -8,6 +8,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Globe, CheckCircle2, Pencil, RotateCcw, AlertCircle } from 'lucide-react';
 import type { CompanyProfile } from '@/utils/websiteScraper';
 import { Aurora, AuroraLoader } from '@/v3/Aurora';
+import { CtaFace } from '@/v3/Cta';
 
 const VERTICAL_PLACEHOLDERS: Partial<Record<Vertical, string>> = {
   construction: 'e.g. premierbuilds.com or Premier Builds',
@@ -37,7 +38,7 @@ const CompanySetupForm = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!input.trim()) return;
+    if (!input.trim()) { document.getElementById('dc-setup-site')?.focus(); return; }
     loadFromUrl(input.trim());
   };
 
@@ -140,24 +141,26 @@ const CompanySetupForm = () => {
   return (
     <div className="mb-8 rounded-[28px] bg-[#f5f5f7] p-6 text-center sm:p-8 animate-fade-in">
       <p className="mb-1 flex items-center justify-center gap-2 text-[19px] font-semibold tracking-[-0.01em] text-[#1d1d1f]">
-        <Globe size={18} className="text-aurora" aria-hidden /> Make every demo yours
+        Make every demo yours
       </p>
       <p className="mx-auto mb-5 text-balance text-[15px] text-[#6e6e73]">Optional. Add your website or company name.</p>
-      <form onSubmit={handleSubmit} className="mx-auto flex max-w-[560px] flex-col gap-2.5 sm:flex-row">
+      <form onSubmit={handleSubmit} className="mx-auto flex max-w-[560px] flex-col gap-3">
         <label htmlFor="dc-setup-site" className="sr-only">Your website or company name</label>
-        <input
-          id="dc-setup-site"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder={placeholder}
-          inputMode="url"
-          autoCapitalize="none"
-          spellCheck={false}
-          className="h-[50px] w-full min-w-0 rounded-full sm:flex-1 border border-[#d2d2d7] bg-white px-5 text-[16px] text-[#1d1d1f] outline-none transition placeholder:text-[#86868b] focus:border-aurora focus:ring-4 focus:ring-aurora/15"
-        />
-        <button type="submit" disabled={!input.trim()} className="k-pill k-pill-brand !min-h-[50px] disabled:opacity-40">
-          Personalize
-        </button>
+        <div className="k-try">
+          <span className="k-try-icon" aria-hidden><Globe size={18} /></span>
+          <input
+            id="dc-setup-site"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder={placeholder}
+            inputMode="url"
+            autoCapitalize="none"
+            spellCheck={false}
+            className="px-2 text-left"
+          />
+          <button type="submit" className="k-cta !hidden shrink-0 sm:!inline-flex"><CtaFace>Personalize</CtaFace></button>
+        </div>
+        <button type="submit" className="k-cta !min-h-[52px] w-full sm:!hidden"><CtaFace>Personalize</CtaFace></button>
       </form>
       {error && (
         <div className="mt-3 flex items-center justify-center gap-2 text-red-600">

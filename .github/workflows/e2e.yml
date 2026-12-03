@@ -12,7 +12,7 @@ jobs:
   # Decide whether the smoke suite needs to run. Blog-only / docs-only PRs
   # don't change any route, so they don't need a 1-2 min build + browser run.
   changes:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Playwright has no chromium build for 26.04 yet (2026-12-03)
     outputs:
       runtime: ${{ steps.filter.outputs.runtime }}
     steps:
@@ -37,7 +37,7 @@ jobs:
   smoke:
     needs: changes
     if: needs.changes.outputs.runtime == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Playwright has no chromium build for 26.04 yet (2026-12-03)
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -75,7 +75,7 @@ jobs:
   smoke-required:
     needs: [changes, smoke]
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Playwright has no chromium build for 26.04 yet (2026-12-03)
     steps:
       - name: gate
         run: |

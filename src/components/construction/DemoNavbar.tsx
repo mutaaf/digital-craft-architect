@@ -36,10 +36,11 @@ const DemoNavbar = () => {
   const name = company?.companyName ? (company.companyName.length > 22 ? company.companyName.slice(0, 22) + '…' : company.companyName) : 'DigitalCraft';
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-[#e8e8ed] bg-white/80 backdrop-blur-xl" style={{ WebkitBackdropFilter: 'blur(20px) saturate(1.6)' }} aria-label="Demos">
-      <div className="mx-auto flex h-[52px] max-w-[1180px] items-center gap-4 px-4 md:px-5">
-        <Link to={v.hub} className="flex min-h-[44px] shrink-0 items-center gap-2 text-[15px] font-semibold tracking-[-0.01em] text-[#1d1d1f]">
-          <Mark size={28} className="-my-1" />
+    <nav className="sticky top-0 z-50 px-3 md:px-5" aria-label="Demos">
+      {/* the same floating island as the site's bar (src/components/Navbar.tsx), always lit */}
+      <div className="k-bar !h-[56px] !gap-3" data-scrolled="">
+        <Link to={v.hub} className="flex min-h-[44px] shrink-0 items-center gap-2.5 text-[15px] font-semibold tracking-[-0.01em] text-[#1d1d1f]">
+          <span className="k-bar-tile !h-9 !w-9 !rounded-[11px]"><Mark size={26} night /></span>
           <span className="max-w-[40vw] truncate sm:max-w-none">{name}</span>
           <span className="hidden font-normal text-[#86868b] sm:inline">{v.short} demos</span>
         </Link>
@@ -56,7 +57,7 @@ const DemoNavbar = () => {
           })}
         </div>
         </div>
-        <Link to={v.path} className="hidden shrink-0 items-center text-[14px] text-aurora hover:underline sm:flex">
+        <Link to={v.path} className="k-bar-link !hidden shrink-0 !text-aurora sm:!inline-flex">
           <ChevronLeft size={16} strokeWidth={2.2} /> {v.short}
         </Link>
       </div>

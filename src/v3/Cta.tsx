@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, ChevronRight } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, Globe } from 'lucide-react';
 import { trackCTAClick } from '@/utils/analytics';
 import { openTry } from './TrySheet';
 import { CALENDLY, VERTICALS, domainOf, tryUrl } from './verticals';
@@ -16,9 +16,14 @@ export const TRY_PROMISE = ['Free', 'No signup', 'Ready in about 20 seconds'];
 export const CALL_PROMISE = ['Free', '30 minutes', 'By video'];
 
 export const CtaPromise: React.FC<{ items: string[]; className?: string; dark?: boolean }> = ({ items, className = '', dark }) => (
-  <p className={`text-[14px] ${dark ? 'text-[#a1a1a6]' : 'text-[#6e6e73]'} ${className}`}>
-    {items.map((x, i) => <React.Fragment key={x}>{i > 0 && <span aria-hidden className="mx-2 opacity-60">·</span>}{x}</React.Fragment>)}
+  <p className={`k-promise ${dark ? 'k-promise-dark' : ''} ${className}`}>
+    {items.map((x) => <span key={x}><Check size={14} strokeWidth={2.6} aria-hidden />{x}</span>)}
   </p>
+);
+
+/** The primary button's face: label, then the arrow in its well. */
+export const CtaFace: React.FC<{ children: React.ReactNode; size?: number }> = ({ children, size = 17 }) => (
+  <>{children}<span className="k-cta-arrow" aria-hidden><ArrowRight size={size} strokeWidth={2.2} /></span></>
 );
 
 /** The main action: their website in, their own demo out. With a vertical it goes straight to that
@@ -46,22 +51,25 @@ export const TryField: React.FC<{
     }
     openTry({ site: domain || site || null, vertical });
   };
-  const h = size === 'hero' ? 'h-[56px] text-[17px]' : 'h-[52px] text-[17px]';
+  const tall = size === 'hero' ? '!min-h-[52px]' : '';
+  // sm and up: one capsule with the button inside. Phones: the capsule holds the field, the button
+  // sits full width under it (a 390px capsule can't fit both without squeezing the address).
   return (
-    <div className={`${align === 'center' ? 'mx-auto text-center' : ''} w-full max-w-[540px] ${className}`} data-try-field>
-      <form onSubmit={submit} className="flex flex-col gap-3 sm:flex-row">
+    <div className={`${align === 'center' ? 'mx-auto text-center' : ''} w-full max-w-[560px] ${className}`} data-try-field>
+      <form onSubmit={submit} className="flex flex-col gap-3">
         <label htmlFor={id} className="sr-only">Your website</label>
-        <input
-          id={id}
-          className={`${h} w-full min-w-0 rounded-full border px-6 outline-none transition focus:border-aurora focus:ring-4 focus:ring-aurora/15 sm:flex-1 ${dark ? 'border-white/20 bg-white/10 text-white placeholder-white/50' : 'border-[#d2d2d7] bg-white text-[#1d1d1f] placeholder-[#86868b]'}`}
-          inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder={placeholder}
-          value={site} onChange={(e) => setSite(e.target.value)}
-        />
-        <button type="submit" className={`k-pill k-pill-brand shrink-0 ${size === 'hero' ? '!min-h-[56px]' : '!min-h-[52px]'}`}>
-          Build my demo <ArrowRight size={18} aria-hidden />
-        </button>
+        <div className={`k-try ${dark ? 'k-try-dark' : ''}`}>
+          <span className="k-try-icon" aria-hidden><Globe size={18} strokeWidth={2} /></span>
+          <input
+            id={id} className="px-2 text-left"
+            inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder={placeholder}
+            value={site} onChange={(e) => setSite(e.target.value)}
+          />
+          <button type="submit" className={`k-cta ${tall} !hidden shrink-0 sm:!inline-flex`}><CtaFace>Build my demo</CtaFace></button>
+        </div>
+        <button type="submit" className="k-cta !min-h-[54px] w-full sm:!hidden"><CtaFace>Build my demo</CtaFace></button>
       </form>
-      <CtaPromise items={TRY_PROMISE} dark={dark} className="mt-3" />
+      <CtaPromise items={TRY_PROMISE} dark={dark} className={`mt-4 ${align === 'left' ? '!justify-start' : ''}`} />
     </div>
   );
 };
@@ -103,8 +111,8 @@ export const StickyTry: React.FC<{ where: string; vertical?: string; label?: str
     >
       <div className="flex items-center gap-4 rounded-full border border-[#e8e8ed] bg-white/90 py-2 pl-6 pr-2 shadow-[0_18px_50px_-20px_rgba(0,0,0,0.35)] backdrop-blur-xl">
         <span className="whitespace-nowrap text-[15px] text-[#1d1d1f]">{label}</span>
-        <button type="button" tabIndex={show ? 0 : -1} onClick={() => { trackCTAClick('v3_try', `${where}_sticky`); openTry({ vertical }); }} className="k-pill k-pill-brand !min-h-[44px] !px-5 !text-[15px]">
-          Build my demo <ArrowRight size={16} aria-hidden />
+        <button type="button" tabIndex={show ? 0 : -1} onClick={() => { trackCTAClick('v3_try', `${where}_sticky`); openTry({ vertical }); }} className="k-cta k-cta-sm">
+          <CtaFace size={15}>Build my demo</CtaFace>
         </button>
       </div>
     </div>

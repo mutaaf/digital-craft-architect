@@ -8,9 +8,11 @@ export const isBetaHost = (): boolean => {
   return (BETA_HOSTS as readonly string[]).includes(h) || /[?&]beta\b/.test(window.location.search);
 };
 
-// the same page on the live site, for the badge's "current site" link
-export const liveUrl = (): string => {
-  if (typeof window === 'undefined') return 'https://digitalcraftai.com';
+// The site as it was before the v3 redesign went live (2026-12-03), frozen on the `classic` branch at
+// classic.digitalcraftai.com / cto-classic.digitalcraftai.com (noindex). `?classic` on any page of the
+// live site redirects there (vercel.json), and classic pages carry a pill back to the same page here.
+export const classicUrl = (): string => {
+  if (typeof window === 'undefined') return 'https://classic.digitalcraftai.com';
   const cto = window.location.hostname.startsWith('cto');
-  return `https://${cto ? 'cto.' : ''}digitalcraftai.com${window.location.pathname}`;
+  return `https://${cto ? 'cto-' : ''}classic.digitalcraftai.com${window.location.pathname}`;
 };

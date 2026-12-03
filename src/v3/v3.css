@@ -243,7 +243,8 @@ input.v3-input { padding-left: 14px; padding-right: 14px; }
 .k-pill { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 0 26px; border-radius: 999px; font-size: 17px; font-weight: 500; transition: background .2s, transform .2s var(--v3-ease); white-space: nowrap; }
 .k-pill:active { transform: scale(0.98); }
 .k-pill-dark { background: #1d1d1f; color: #fff; } .k-pill-dark:hover { background: #000; }
-.k-pill-brand { background: var(--v3-aurora); color: #fff; } .k-pill-brand:hover { background: var(--v3-aurora-deep); }
+.k-pill-brand { background: radial-gradient(130% 160% at 30% -20%, #10916d 0%, #0b7d5e 46%, #075c45 100%); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 10px 26px -12px rgba(11,125,94,.75); }
+.k-pill-brand:hover { background: radial-gradient(130% 160% at 30% -20%, #0e8a67 0%, #08624a 60%, #064d3a 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 14px 32px -12px rgba(11,125,94,.9); }
 .k-pill-light { background: rgba(0,0,0,0.05); color: var(--v3-fg); } .k-pill-light:hover { background: rgba(0,0,0,0.09); }
 .k-link { color: var(--v3-aurora); font-size: 17px; display: inline-flex; align-items: center; gap: 2px; }
 .k-link:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -343,3 +344,59 @@ html[data-fold="open"] .k-sticky-try { left: calc(var(--v3-hinge-l) + var(--v3-h
 @keyframes v3-breathe { 0%, 100% { opacity: .55; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.05); } }
 @media (prefers-reduced-motion: reduce) { .v3-aurora-glow, .v3-orb-ring, .v3-orb::before { animation: none; } }
 .v3-orb-dot::after { content: ''; width: 34%; height: 34%; transform: rotate(45deg); border-radius: 2px; background: var(--v3-copper); box-shadow: 0 0 12px rgb(194 97 31 / .5); }
+
+/* ── the CTA (2026-12-03, owner: "cta is not attractive") ─────────────────────────────────────────
+   .k-try = one capsule: globe, their website, the button inside, an aurora edge turning slowly round it.
+   .k-cta = the primary button: a lit aurora gradient, a glint that crosses on hover, the arrow in a well. */
+@property --k-spin { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes k-spin { to { --k-spin: 360deg; } }
+.k-try { position: relative; display: flex; align-items: center; gap: 4px; border-radius: 999px; padding: 6px; background: #fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 28px 60px -30px rgba(11,125,94,.55); transition: box-shadow .3s var(--v3-ease); }
+.k-try::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--k-spin), rgba(11,125,94,.18) 0deg, #2bb3a3 70deg, #9fe6cf 120deg, rgba(194,97,31,.75) 170deg, rgba(11,125,94,.18) 240deg, rgba(11,125,94,.18) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: k-spin 7s linear infinite; }
+.k-try:focus-within { box-shadow: 0 0 0 5px rgba(11,125,94,.12), 0 30px 70px -28px rgba(11,125,94,.65); }
+.k-try:focus-within::before { animation-duration: 2.4s; }
+.k-try input { flex: 1; min-width: 0; height: 48px; background: transparent; border: 0; outline: none; font-size: 17px; color: var(--v3-fg); }
+.k-try input::placeholder { color: #86868b; }
+.k-try-icon { display: grid; place-items: center; width: 40px; height: 40px; margin-left: 4px; flex-shrink: 0; border-radius: 999px; background: #f0f7f4; color: var(--v3-aurora); }
+.k-try-dark { background: rgba(255,255,255,.07); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 0 80px -20px rgba(123,227,195,.45); }
+.k-try-dark:focus-within { box-shadow: 0 0 0 5px rgba(123,227,195,.14), 0 0 90px -16px rgba(123,227,195,.6); }
+.k-try-dark::before { background: conic-gradient(from var(--k-spin), rgba(123,227,195,.15) 0deg, #7be3c3 70deg, #fff 110deg, rgba(232,152,98,.85) 170deg, rgba(123,227,195,.15) 240deg, rgba(123,227,195,.15) 360deg); }
+.k-try-dark input { color: #fff; } .k-try-dark input::placeholder { color: rgba(255,255,255,.5); }
+.k-try-dark .k-try-icon { background: rgba(123,227,195,.14); color: #7be3c3; }
+
+.k-cta { position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 0 6px 0 22px; border-radius: 999px; font-size: 16.5px; font-weight: 600; letter-spacing: -0.01em; color: #fff; white-space: nowrap;
+  background: radial-gradient(130% 170% at 28% -30%, #10916d 0%, #0b7d5e 44%, #064d3a 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), inset 0 -3px 8px rgba(0,0,0,.18), 0 12px 28px -12px rgba(11,125,94,.85);
+  transition: transform .25s var(--v3-ease), box-shadow .25s var(--v3-ease); }
+.k-cta::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.32) 50%, transparent 70%); transform: translateX(-130%); transition: transform .9s var(--v3-ease); }
+.k-cta:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), inset 0 -3px 8px rgba(0,0,0,.18), 0 18px 36px -12px rgba(11,125,94,.95); }
+.k-cta:hover::after { transform: translateX(130%); }
+.k-cta:active { transform: scale(.98); }
+.k-cta:focus-visible { outline: 2px solid var(--v3-aurora); outline-offset: 3px; }
+.k-cta-arrow { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; background: rgba(255,255,255,.16); transition: transform .35s var(--v3-ease), background .2s; }
+.k-cta:hover .k-cta-arrow { transform: translateX(3px); background: rgba(255,255,255,.26); }
+.k-cta-sm { min-height: 40px; font-size: 14.5px; padding-left: 16px; gap: 8px; } .k-cta-sm .k-cta-arrow { width: 30px; height: 30px; }
+.k-cta-copper { background: radial-gradient(130% 170% at 28% -30%, #c96a26 0%, #b45a1c 44%, #7d3c10 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), inset 0 -3px 8px rgba(0,0,0,.18), 0 12px 28px -12px rgba(180,90,28,.85); }
+.k-cta-copper:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.25), inset 0 -3px 8px rgba(0,0,0,.18), 0 18px 36px -12px rgba(180,90,28,.95); }
+.k-promise { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: 14px; color: #6e6e73; }
+.k-promise > span { display: inline-flex; align-items: center; gap: 6px; }
+.k-promise svg { color: var(--v3-aurora); }
+.k-promise-dark { color: #a1b3ab; } .k-promise-dark svg { color: #7be3c3; }
+
+/* ── the bar (2026-12-03, owner: "the navbar is not good"): a floating glass island, not a strip ── */
+.k-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 60px; margin: 10px auto 0; max-width: 1180px;
+  padding: 0 8px 0 10px; border-radius: 999px; background: rgba(255,255,255,.62); border: 1px solid rgba(0,0,0,.05);
+  backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  transition: background .3s, box-shadow .3s, border-color .3s; }
+.k-bar[data-scrolled] { background: rgba(255,255,255,.86); border-color: rgba(0,0,0,.07); box-shadow: 0 18px 50px -24px rgba(18,24,28,.35); }
+.k-bar-link { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 38px; padding: 0 14px; border-radius: 999px; font-size: 14.5px; font-weight: 500; color: #424245; transition: background .2s, color .2s; }
+.k-bar-link:hover, .k-bar-link[aria-expanded="true"] { background: rgba(0,0,0,.05); color: #1d1d1f; }
+.k-bar-link[aria-current="page"] { color: #1d1d1f; background: rgba(11,125,94,.08); }
+.k-bar-tile { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; background: #0b1512; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 6px 16px -8px rgba(0,0,0,.5); }
+@media (max-width: 767px) { .k-bar { margin: 8px 10px 0; height: 56px; } }
+@media (prefers-reduced-motion: reduce) { .k-try::before { animation: none; } .k-cta::after { display: none; } }

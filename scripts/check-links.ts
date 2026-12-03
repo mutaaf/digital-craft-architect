@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, statSync } from "fs";
+import { readFileSync, readdirSync, statSync, existsSync } from "fs";
 import { join, extname } from "path";
 
 const ROOT = join(import.meta.dirname, "..");
@@ -127,6 +127,8 @@ function run() {
     }
 
     if (routes.static.has(pathOnly)) continue;
+    // A real file in public/ (manifests, icons, feeds) is served as-is, not routed.
+    if (pathOnly.startsWith("/") && existsSync(join(ROOT, "public", pathOnly))) continue;
 
     let matchesDynamic = false;
     for (const dyn of routes.dynamic) {

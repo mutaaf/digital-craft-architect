@@ -147,5 +147,33 @@
       "source": "/(.*)",
       "destination": "/index.html"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "query",
+          "key": "classic"
+        },
+        {
+          "type": "host",
+          "value": "cto(-beta)?\\.digitalcraftai\\.com"
+        }
+      ],
+      "destination": "https://cto-classic.digitalcraftai.com/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "query",
+          "key": "classic"
+        }
+      ],
+      "destination": "https://classic.digitalcraftai.com/:path*",
+      "permanent": false
+    }
   ]
 }

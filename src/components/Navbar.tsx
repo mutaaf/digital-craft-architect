@@ -6,6 +6,7 @@ import { trackCTAClick } from '@/utils/analytics';
 import AppLauncher from '@/components/AppLauncher';
 import Mark from '@/v3/Mark';
 import { openTry } from '@/v3/TrySheet';
+import { CtaFace } from '@/v3/Cta';
 import { CALENDLY, VERTICALS } from '@/v3/verticals';
 import { install, share, isStandalone } from '@/v3/pwa';
 import { showIosSteps } from '@/v3/PwaBar';
@@ -68,22 +69,20 @@ const Navbar: React.FC<NavbarProps> = () => {
     else navigate(`/#${id}`);
   };
 
-  const link = 'relative px-3 py-2 text-[14.5px] text-gray-700 transition-colors hover:text-gray-900';
+  const link = 'k-bar-link';
   const doInstall = async () => { const r = await install(); if (r === 'ios') showIosSteps(); };
+  const here = (to: string) => (pathname === to ? 'page' : undefined);
 
   return (
     <header
-      className={`v3-header fixed left-0 right-0 z-50 transition-[background,border-color] duration-300 ${
-        scrolled || menu ? 'border-b border-night-hair bg-[rgba(255,255,255,0.8)] backdrop-blur-xl' : 'border-b border-transparent'
-      }`}
-      style={{ top: 'var(--dca-banner-offset, 0px)', left: form === 'open' ? 'calc(var(--v3-hinge-l) + var(--v3-hinge-w))' : undefined, WebkitBackdropFilter: scrolled ? 'blur(20px) saturate(1.4)' : undefined }}
+      className="v3-header pointer-events-none fixed left-0 right-0 z-50 px-3 md:px-5"
+      style={{ top: 'var(--dca-banner-offset, 0px)', left: form === 'open' ? 'calc(var(--v3-hinge-l) + var(--v3-hinge-w))' : undefined }}
     >
-      <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-3 px-4 md:px-6">
-        <Link to="/" className="group flex items-center gap-2.5 text-gray-900" aria-label="DigitalCraft AI, home">
-          <Mark size={32} cto={cto} />
-          <span className="text-[17px] font-semibold tracking-tight">
-            Digital<span className="text-gray-600 transition-colors group-hover:text-aurora">Craft</span>
-            {cto && <span className="ml-1.5 text-[var(--v3-copper-ink)]">· CTO</span>}
+      <div className="k-bar pointer-events-auto" data-scrolled={scrolled || menu ? '' : undefined}>
+        <Link to="/" className="group flex items-center gap-2.5 rounded-full pr-2 text-[#1d1d1f]" aria-label="DigitalCraft AI, home">
+          <span className="k-bar-tile transition-transform duration-300 group-hover:rotate-[-8deg]"><Mark size={30} cto={cto} night /></span>
+          <span className="text-[17px] font-semibold tracking-[-0.02em]">
+            DigitalCraft{cto ? <span className="ml-1.5 text-[var(--v3-copper-ink)]">CTO</span> : <span className="ml-1 font-medium text-aurora">AI</span>}
           </span>
         </Link>
 
@@ -91,14 +90,14 @@ const Navbar: React.FC<NavbarProps> = () => {
           <nav className={wide} aria-label="Main">
             <a href="#outcomes" onClick={toSection('outcomes')} className={link}>Outcomes</a>
             <a href="#mandate" onClick={toSection('mandate')} className={link}>Mandate</a>
-            <Link to="/case-studies" className={link}>Case studies</Link>
-            <a href="https://digitalcraftai.com" className={`${link} inline-flex items-center gap-1`}>The company <ArrowUpRight size={13} className="opacity-60" /></a>
+            <Link to="/case-studies" className={link} aria-current={here('/case-studies')}>Case studies</Link>
+            <a href="https://digitalcraftai.com" className={link}>The company <ArrowUpRight size={13} className="opacity-60" /></a>
           </nav>
         ) : (
         <nav className={wide} aria-label="Main">
           <div ref={panel} className="relative">
             <button
-              className={`${link} inline-flex items-center gap-1 ${demos ? 'text-gray-900' : ''}`}
+              className={link}
               aria-expanded={demos}
               aria-haspopup="true"
               onClick={() => setDemos((o) => !o)}
@@ -106,7 +105,7 @@ const Navbar: React.FC<NavbarProps> = () => {
               Demos <ChevronDown size={15} className={`transition-transform ${demos ? 'rotate-180' : ''}`} />
             </button>
             {demos && (
-              <div className="absolute left-1/2 top-full mt-3 w-[700px] -translate-x-1/2 overflow-hidden rounded-[24px] bg-white shadow-[0_40px_100px_-30px_rgba(18,24,28,0.35)] ring-1 ring-black/5 animate-fade-in">
+              <div className="absolute left-1/2 top-full mt-4 w-[700px] -translate-x-1/2 overflow-hidden rounded-[24px] bg-white shadow-[0_40px_100px_-30px_rgba(18,24,28,0.35)] ring-1 ring-black/5 animate-fade-in">
                 <div className="grid grid-cols-[1fr_1.55fr]">
                   <div className="relative isolate flex flex-col justify-between overflow-hidden bg-[#06110d] p-6 text-white">
                     <Aurora tone="dark" className="-z-10" motes={80} />
@@ -115,7 +114,7 @@ const Navbar: React.FC<NavbarProps> = () => {
                       <p className="mb-5 text-[19px] font-semibold leading-snug">Every demo, answering as <span className="v3-serif italic text-[#7BE3C3]">your</span> company.</p>
                     </div>
                     <div className="space-y-2">
-                      <button onClick={() => { setDemos(false); openTry(); }} className="k-pill k-pill-brand w-full !min-h-[44px] text-[15px]">Try it on my company <ArrowRight size={16} aria-hidden /></button>
+                      <button onClick={() => { setDemos(false); openTry(); }} className="k-cta w-full"><CtaFace size={16}>Try it on my company</CtaFace></button>
                       <Link to="/demos" className="k-pill w-full !min-h-[44px] bg-white/10 text-[15px] text-white hover:bg-white/20">All live demos</Link>
                     </div>
                   </div>
@@ -131,29 +130,34 @@ const Navbar: React.FC<NavbarProps> = () => {
               </div>
             )}
           </div>
-          <Link to="/industries" className={link}>Industries</Link>
+          <Link to="/industries" className={link} aria-current={here('/industries')}>Industries</Link>
           <a href="/#pricing" onClick={toSection('pricing')} className={link}>Pricing</a>
-          <a href="https://cto.digitalcraftai.com" className={`${link} inline-flex items-center gap-1`} onClick={() => trackCTAClick('fractional_cto_nav', 'navbar')}>
+          <a href="https://cto.digitalcraftai.com" className={link} onClick={() => trackCTAClick('fractional_cto_nav', 'navbar')}>
             Fractional CTO <ArrowUpRight size={13} className="opacity-60" />
           </a>
-          <Link to="/blog" className={link}>Blog</Link>
+          <Link to="/blog" className={link} aria-current={here('/blog')}>Blog</Link>
         </nav>
         )}
 
-        <div className="flex items-center gap-1.5 md:gap-2">
-          <AppLauncher site={cto ? 'cto' : 'root'} className="h-10 w-10 rounded-lg text-gray-700 hover:bg-black/5 hover:text-gray-900" />
-          <a
-            href={CALENDLY}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`v3-btn ${cto ? 'v3-btn-copper' : 'v3-btn-aurora'} hidden !min-h-[40px] !px-4 text-sm md:inline-flex`}
-            onClick={() => trackCTAClick('book_a_call', cto ? 'navbar_cto' : 'navbar')}
-          >
-            <Phone size={15} /> Book a call
-          </a>
+        <div className="flex items-center gap-1">
+          <AppLauncher site={cto ? 'cto' : 'root'} className="h-10 w-10 rounded-full text-gray-700 hover:bg-black/5 hover:text-gray-900" />
+          {cto ? (
+            <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="k-cta k-cta-sm k-cta-copper !hidden md:!inline-flex" onClick={() => trackCTAClick('book_a_call', 'navbar_cto')}>
+              <CtaFace size={15}>Book a call</CtaFace>
+            </a>
+          ) : (
+            <>
+              <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className={`${link} !hidden xl:!inline-flex`} onClick={() => trackCTAClick('book_a_call', 'navbar')}>
+                <Phone size={14} aria-hidden /> Book a call
+              </a>
+              <button type="button" onClick={() => { trackCTAClick('v3_try', 'navbar'); openTry(); }} className="k-cta k-cta-sm !hidden md:!inline-flex">
+                <CtaFace size={15}>Build my demo</CtaFace>
+              </button>
+            </>
+          )}
           <button
             onClick={() => setMenu((m) => !m)}
-            className={`grid h-11 w-11 place-items-center rounded-lg text-gray-800 hover:bg-black/5 ${narrow}`}
+            className={`grid h-11 w-11 place-items-center rounded-full text-gray-800 hover:bg-black/5 ${narrow}`}
             aria-label={menu ? 'Close menu' : 'Open menu'}
             aria-expanded={menu}
           >
@@ -165,12 +169,12 @@ const Navbar: React.FC<NavbarProps> = () => {
       {/* phones and tablets: a full-screen menu on the night */}
       {/* a portal: the header's backdrop-filter would otherwise trap this fixed panel inside it */}
       {menu && createPortal(
-        <div className={`fixed inset-x-0 bottom-0 top-[calc(64px+var(--dca-banner-offset,0px))] z-[49] overflow-y-auto border-t border-night-hair bg-night px-4 pb-[calc(var(--v3-dock-h,0px)+24px)] pt-6 ${narrow}`} style={{ left: form === 'open' ? 'calc(var(--v3-hinge-l) + var(--v3-hinge-w))' : 0 }}>
+        <div className={`fixed inset-x-0 bottom-0 top-0 z-[49] overflow-y-auto bg-night pt-[calc(84px+var(--dca-banner-offset,0px))] px-4 pb-[calc(var(--v3-dock-h,0px)+24px)] ${narrow}`} style={{ left: form === 'open' ? 'calc(var(--v3-hinge-l) + var(--v3-hinge-w))' : 0 }}>
           {cto ? (
-            <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="v3-btn v3-btn-copper mb-6 w-full text-base"><Phone size={17} /> Book a discovery call</a>
+            <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="k-cta k-cta-copper mb-6 !min-h-[54px] w-full"><CtaFace>Book a discovery call</CtaFace></a>
           ) : (
-          <button onClick={() => { setMenu(false); openTry(); }} className="v3-btn v3-btn-aurora mb-6 w-full text-base">
-            Try it on my company <ArrowRight size={18} />
+          <button onClick={() => { setMenu(false); openTry(); }} className="k-cta mb-6 !min-h-[54px] w-full">
+            <CtaFace>Try it on my company</CtaFace>
           </button>
           )}
           {!cto && <>

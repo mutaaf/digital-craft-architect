@@ -1,4 +1,5 @@
 
+import { classicUrl } from '@/utils/beta';
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { FooterSection } from '@/hooks/useContent';
@@ -450,6 +451,13 @@ const Footer: React.FC<FooterProps> = ({ data }) => {
                   >
                     Labs
                   </Link>
+                  <a
+                    href={classicUrl()}
+                    onClick={() => trackCTAClick('open_classic', 'footer')}
+                    className="text-[#424245] hover:text-skyblue text-sm"
+                  >
+                    Previous site
+                  </a>
                 </div>
               </div>
             </div>
