@@ -98,13 +98,13 @@ const FEATURES: ComparisonRow[] = [
   // src: https://www.housecallpro.com/pricing/ + public reporting -
   // Essentials is widely reported at $169/mo for 1-5 users on an
   // annual contract.
-  { feature: 'Monthly Pricing (Mid Tier)', dca: '$1,500/mo', housecallpro: '$169/mo*' },
+  { feature: 'Monthly Pricing (Mid Tier)', dca: '$1,000/mo', housecallpro: '$169/mo*' },
   // src: https://www.housecallpro.com/product/ai/ - Housecall Pro's
   // AI receptionist is itemized as a separate monthly add-on on top
   // of any base plan; DCA's AI is included.
   { feature: 'AI Included in Base Plan', dca: 'yes', housecallpro: 'no*' },
   // src: https://www.housecallpro.com/pricing/ - Published Housecall
-  // Pro pricing is annual; DCA is month-to-month at the entry tier.
+  // Pro pricing is annual; DCA has a 90-day minimum, then month to month.
   { feature: 'Month-to-Month Available', dca: 'yes', housecallpro: 'no*' },
   // src: typical SaaS onboarding - Housecall Pro implementation is
   // sales-led and typically lands in the 1-3 week range; DCA ships in

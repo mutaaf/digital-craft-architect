@@ -110,7 +110,7 @@ test.describe('recently viewed demos recap', () => {
 
     const recap = page.getByTestId('recent-demos-recap');
     await expect(recap).toBeVisible();
-    await expect(recap.locator('h2', { hasText: /^Recently viewed$/ })).toBeVisible();
+    await expect(recap.locator('h2', { hasText: /^(Recently viewed|Pick up where you left off\.)$/ })).toBeVisible();
 
     // All three seeded titles render in card form.
     await expect(recap.getByText('AI Lead Responder', { exact: true })).toBeVisible();
@@ -204,7 +204,7 @@ test.describe('recently viewed demos recap', () => {
 
     const recap = page.getByTestId('recent-demos-recap');
     await expect(recap).toBeVisible();
-    await expect(recap.locator('h2', { hasText: /^Recently viewed$/ })).toBeVisible();
+    await expect(recap.locator('h2', { hasText: /^(Recently viewed|Pick up where you left off\.)$/ })).toBeVisible();
     await expect(recap.getByText('AI Lead Responder', { exact: true })).toBeVisible();
 
     // No em-dash in any rendered recap text.

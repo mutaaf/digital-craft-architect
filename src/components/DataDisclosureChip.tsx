@@ -24,9 +24,11 @@ import { trackCTAClick } from '@/utils/analytics';
 
 interface DataDisclosureChipProps {
   demoPath: string;
+  /** spacing around the pill; demo headers that line it up with other pills pass '' */
+  className?: string;
 }
 
-const DataDisclosureChip = ({ demoPath }: DataDisclosureChipProps) => {
+const DataDisclosureChip = ({ demoPath, className = 'mx-1 mb-3' }: DataDisclosureChipProps) => {
   const [open, setOpen] = useState(false);
   // React 18 strict-mode guard: ensure the analytics event fires exactly once
   // per open. Mirrors the pattern in src/pages/construction/VoiceNegotiator.tsx
@@ -68,7 +70,7 @@ const DataDisclosureChip = ({ demoPath }: DataDisclosureChipProps) => {
         data-testid="data-disclosure-chip"
         aria-label="Data disclosure"
         onClick={() => handleOpenChange(true)}
-        className="absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border border-gray-200 dark:border-gray-700 bg-white/90 dark:bg-gray-900/90 text-gray-700 dark:text-gray-200 backdrop-blur hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
+        className={`k-hit relative z-10 ${className} inline-flex h-8 items-center gap-1.5 px-3 rounded-full align-middle text-[13px] font-medium leading-none border border-[#d2d2d7] dark:border-gray-700 bg-white dark:bg-gray-900/90 text-[#424245] dark:text-gray-200 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors`}
       >
         <ShieldCheck size={14} aria-hidden="true" />
         What we store
@@ -77,8 +79,8 @@ const DataDisclosureChip = ({ demoPath }: DataDisclosureChipProps) => {
       <Dialog open={open} onOpenChange={handleOpenChange}>
         <DialogContent className="bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-800">
           <DialogHeader>
-            <DialogTitle className="text-gray-900 dark:text-white flex items-center gap-2">
-              <ShieldCheck size={18} className="text-primary" aria-hidden="true" />
+            <DialogTitle className="flex items-center gap-3 text-[20px] font-semibold leading-tight tracking-[-0.01em] text-gray-900 dark:text-white">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--v3-aurora-wash)]"><ShieldCheck size={18} className="text-primary" aria-hidden="true" /></span>
               What this demo stores
             </DialogTitle>
             <DialogDescription className="text-gray-600 dark:text-gray-300">
@@ -108,7 +110,7 @@ const DataDisclosureChip = ({ demoPath }: DataDisclosureChipProps) => {
             <Link
               to="/trust"
               onClick={() => trackCTAClick('disclosure_to_trust', demoPath)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary hover:bg-primary/90 text-white text-sm font-medium transition-colors"
+              className="inline-flex min-h-[44px] items-center gap-2 px-5 py-2 rounded-full bg-primary hover:bg-primary/90 text-white text-sm font-medium transition-colors"
             >
               Read full transparency page
               <ArrowRight size={16} aria-hidden="true" />

@@ -43,7 +43,7 @@ const FEATURES: ComparisonRow[] = [
   { feature: 'White-Label / Agency Mode', dca: 'no', ghl: 'yes' },
   { feature: 'Dedicated Onboarding Specialist', dca: 'yes', ghl: 'no' },
   { feature: 'Monthly Pricing (Entry Tier)', dca: '$500/mo', ghl: '$97/mo' },
-  { feature: 'Monthly Pricing (Professional)', dca: '$1,500/mo', ghl: '$297/mo' },
+  { feature: 'Monthly Pricing (Professional)', dca: '$1,000/mo', ghl: '$297/mo' },
   { feature: 'Onboarding Fee', dca: 'None', ghl: 'None' },
 ];
 

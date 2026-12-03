@@ -1,4 +1,5 @@
 import type { Vertical } from '@/contexts/DemoContext';
+import { chatProfileFor } from '@/data/chatProfiles';
 
 export interface CompanyProfile {
   companyName: string;
@@ -35,8 +36,21 @@ const VERTICAL_DEFAULTS: Partial<Record<Vertical, { services: string[]; tagline:
   },
 };
 
+// Only three verticals had defaults, so every other industry crashed here ("reading 'tagline'") whenever
+// the scrape fell back (2026-12-03). The rest borrow their services from the chat profile.
+// matches the job sliders on the industry pages (src/data/industryKeynote.ts)
+const AVG_JOB: Partial<Record<Vertical, number>> = { homeservices: 650, healthcare: 600, legal: 5000, restaurant: 1200, kidsplay: 450, fitness: 900, dental: 900, salon: 600, autorepair: 600 };
+
+function defaultsFor(vertical: Vertical) {
+  const v = VERTICAL_DEFAULTS[vertical];
+  if (v) return v;
+  const chat = chatProfileFor(vertical);
+  const job = AVG_JOB[vertical] ?? 1000;
+  return { services: chat.services.slice(0, 4), tagline: 'Friendly local service', avgJobValue: job, primaryColor: '#0B7D5E' };
+}
+
 function buildDefaults(domain: string, vertical: Vertical): CompanyProfile {
-  const v = VERTICAL_DEFAULTS[vertical]!;
+  const v = defaultsFor(vertical);
   return {
     companyName: domain.replace(/^www\./, '').split('.')[0],
     ownerName: 'the team',

@@ -103,9 +103,9 @@ const FEATURES: ComparisonRow[] = [
   { feature: 'Monthly Pricing (Entry Tier)', dca: '$500/mo', buildertrend: '$399/mo*' },
   // src: https://buildertrend.com/pricing/ + public reporting -
   // Advanced tier is widely reported at roughly $799/mo annual.
-  { feature: 'Monthly Pricing (Mid Tier)', dca: '$1,500/mo', buildertrend: '$799/mo*' },
+  { feature: 'Monthly Pricing (Mid Tier)', dca: '$1,000/mo', buildertrend: '$799/mo*' },
   // src: https://buildertrend.com/pricing/ - Published Buildertrend
-  // pricing is annual; DCA is month-to-month at the entry tier.
+  // pricing is annual; DCA has a 90-day minimum, then month to month.
   { feature: 'Month-to-Month Available', dca: 'yes', buildertrend: 'no*' },
   // src: typical SaaS onboarding - Buildertrend implementation is
   // sales-led with an onboarding workflow that typically runs

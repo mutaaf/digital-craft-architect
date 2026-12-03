@@ -21,7 +21,8 @@ const POOL_BOARD = {
 };
 
 async function gotoCTO(page: Page, query = ''): Promise<void> {
-  const response = await page.goto('/?force=cto' + query, { waitUntil: 'domcontentloaded' });
+  const response = await page.goto('/?force=cto&v=2' + query,  // the storyboard hero is on the legacy landing (?v=2) since v3
+    { waitUntil: 'domcontentloaded' });
   expect(response!.status()).toBeLessThan(400);
   await page.locator('[role="status"][aria-label="Loading"]').waitFor({ state: 'hidden', timeout: 10_000 }).catch(() => {});
   await expect(page.locator('h1')).toContainText('Book more jobs.');
@@ -92,7 +93,7 @@ test('the company site tells the story in its own voice, in an after-hours windo
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   const asked = page.waitForRequest((r) => r.url().includes('/api/scene?host=root'), { timeout: 15_000 });
-  await page.goto('/?force=root', { waitUntil: 'domcontentloaded' });
+  await page.goto('/?force=root&v=2', { waitUntil: 'domcontentloaded' });
   await asked;
   const stage = page.locator(ROOT_STAGE);
   await expect(stage.getByRole('combobox')).toHaveValue('contractor', { timeout: 15_000 });
