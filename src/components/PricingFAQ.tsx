@@ -1,3 +1,4 @@
+import { CONTRACT_ANSWER } from '@/data/offer';
 import React from 'react';
 import {
   Accordion,
@@ -12,8 +13,8 @@ const FAQ_ITEMS = [
     a: 'No. Every plan includes a 2-week onboarding period at no extra cost. We configure the AI for your business, load your branding, and get you live - all included in the monthly price.',
   },
   {
-    q: 'Can I cancel anytime?',
-    a: 'Yes. All plans are month-to-month with no long-term contracts. If you decide DCA isn\'t a fit, cancel before your next billing cycle - no penalties, no questions asked.',
+    q: 'Is there a minimum term?',
+    a: CONTRACT_ANSWER,
   },
   {
     q: 'What\'s included in the monthly price?',

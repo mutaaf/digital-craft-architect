@@ -57,7 +57,7 @@ const FEATURES: ComparisonRow[] = [
   { feature: 'GPS Tracking & Route Optimization', dca: 'no', jobber: 'yes' },
   { feature: 'Setup Time', dca: '48 hours', jobber: '1-3 weeks' },
   { feature: 'Monthly Pricing (Entry Tier)', dca: '$500/mo', jobber: '$39-$69/mo*' },
-  { feature: 'Monthly Pricing (Pro Tier)', dca: '$1,500/mo', jobber: '$199-$349/mo*' },
+  { feature: 'Monthly Pricing (Pro Tier)', dca: '$1,000/mo', jobber: '$199-$349/mo*' },
   { feature: 'Onboarding Fee', dca: 'None', jobber: 'None' },
 ];
 

@@ -13,6 +13,7 @@ import { openTry } from './TrySheet';
 import { CtaPromise, StickyTry } from './Cta';
 import { CALENDLY } from './verticals';
 import { useFold } from './fold';
+import { OFFER } from '@/data/offer';
 
 // The keynote template for the long-tail SEO landings (/ai-for-<trade>, 2026-11-12), after
 // IndustryLanding: one idea per screen, huge type, a product shot, the visitor's own numbers.
@@ -163,8 +164,6 @@ const DemoArt: React.FC<{ kind: DemoKind; inbound: string }> = ({ kind, inbound 
 };
 
 const SeoLanding: React.FC<{ data: SeoLandingData }> = ({ data: d }) => {
-  const { content } = useContent();
-  const mvp = content?.mvpPromotion;
   const tryIt = () => { trackCTAClick('v3_try', `${d.testid}_savings`); openTry({ vertical: d.vertical }); };
 
   return (
@@ -226,7 +225,7 @@ const SeoLanding: React.FC<{ data: SeoLandingData }> = ({ data: d }) => {
           <h2 className="k-in k-h2 mb-4 text-center">What it&rsquo;s worth to you.</h2>
           <p className="k-in k-lead mx-auto mb-14 max-w-[28ch] text-center md:mb-20">Move the sliders. Your numbers, your answer.</p>
           <div className="k-in rounded-[32px] bg-white p-8 md:p-14">
-            <Savings defaultJob={d.job.value} jobLabel={d.job.label} buildPrice={Number(mvp?.price?.replace(/[^0-9.]/g, '')) || 4999} onAction={tryIt} />
+            <Savings defaultJob={d.job.value} jobLabel={d.job.label} buildPrice={0} monthly={OFFER.full.price} onAction={tryIt} />
           </div>
         </div>
       </section>

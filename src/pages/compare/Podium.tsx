@@ -92,13 +92,13 @@ const FEATURES: ComparisonRow[] = [
   { feature: 'Monthly Pricing (Entry Tier)', dca: '$500/mo', podium: '$399/mo*' },
   // src: https://www.podium.com/pricing/ + public reporting - the Pro
   // tier covers 2-5 locations at $599 / mo on an annual contract.
-  { feature: 'Monthly Pricing (Pro Tier)', dca: '$1,500/mo', podium: '$599/mo*' },
+  { feature: 'Monthly Pricing (Pro Tier)', dca: '$1,000/mo', podium: '$599/mo*' },
   // src: https://www.podium.com/products/ai-employee/ - "AI Employee"
   // is itemized as a $99/mo add-on on top of any base plan; DCA's lead
   // chat is included.
   { feature: 'AI Chat Included in Base Plan', dca: 'yes', podium: 'no*' },
   // src: https://www.podium.com/pricing/ - Podium contracts are annual;
-  // DCA is month-to-month at the entry tier.
+  // DCA has a 90-day minimum, then month to month.
   { feature: 'Month-to-Month Available', dca: 'yes', podium: 'no*' },
   // src: typical SaaS onboarding - Podium implementation is sales-led
   // and typically lands in the 1-3 week range; DCA ships in 48 hours.

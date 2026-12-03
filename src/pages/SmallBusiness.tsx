@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { useContent } from '@/hooks/useContent';
 import { trackCTAClick } from '@/utils/analytics';
 import {
   HardHat,
@@ -24,6 +23,7 @@ import { DEFAULT_SCRIPT } from '@/v3/PhoneDemo';
 import Savings from '@/v3/Savings';
 import { openTry } from '@/v3/TrySheet';
 import { CALENDLY } from '@/v3/verticals';
+import { OFFER } from '@/data/offer';
 
 const INDUSTRIES = [
   { to: '/construction', label: 'Construction', icon: HardHat },
@@ -57,7 +57,7 @@ const FAQS = [
   },
   {
     q: 'How much does AI for small business cost?',
-    a: 'DigitalCraft AI plans start at $500/month for a single AI agent (typically lead qualifier or scheduler) and scale to $1,500/month for a full multi-agent setup including AI voice calls, lead response, estimates, and review automation. There is no onboarding fee. By comparison, hiring a full-time front-desk employee costs $35,000 to $55,000 per year before benefits.',
+    a: 'DigitalCraft AI sets up your automations, then keeps them running for $500/month (one automation, typically a lead qualifier or scheduler) or $1,000/month (every automation, including AI voice calls, lead response, estimates, and review automation). Or skip the fixed fee and pay a share of what we save you, agreed up front. Setup is included in your first month, with a 90-day minimum. By comparison, hiring a full-time front-desk employee costs $35,000 to $55,000 per year before benefits.',
   },
   {
     q: 'How long does it take to set up AI for my business?',
@@ -120,8 +120,6 @@ const BREADCRUMB_SCHEMA = {
 // Keynote layout (src/v3/SeoLanding.tsx blocks): the promise, the industries, what it does, the
 // visitor's own numbers, the long-form guide folded away, plain answers (verbatim, = FAQ_SCHEMA), one close.
 const SmallBusiness: React.FC = () => {
-  const { content } = useContent();
-  const buildPrice = Number(content?.mvpPromotion?.price?.replace(/[^0-9.]/g, '')) || 4999;
 
   return (
     <>
@@ -197,7 +195,7 @@ const SmallBusiness: React.FC = () => {
             <h2 className="k-in k-h2 mb-4 text-center">What it&rsquo;s worth to you.</h2>
             <p className="k-in k-lead mx-auto mb-14 max-w-[28ch] text-center md:mb-20">Move the sliders. Your numbers, your answer.</p>
             <div className="k-in rounded-[32px] bg-[#f5f5f7] p-8 md:p-14">
-              <Savings buildPrice={buildPrice} onAction={() => { trackCTAClick('v3_try', 'smb_savings'); openTry(); }} actionLabel="See it on your company" />
+              <Savings buildPrice={0} monthly={OFFER.full.price} onAction={() => { trackCTAClick('v3_try', 'smb_savings'); openTry(); }} actionLabel="See it on your company" />
             </div>
           </div>
         </section>

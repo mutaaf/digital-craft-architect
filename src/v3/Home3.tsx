@@ -16,6 +16,8 @@ import { openTry } from './TrySheet';
 import { TryField, BookCall, StickyTry } from './Cta';
 import { CALENDLY } from './verticals';
 import { useFold } from './fold';
+import { OfferCards } from './Offer';
+import { OFFER, OFFER_LINE, usd, offerSchema } from '@/data/offer';
 
 // v3 landing for digitalcraftai.com, the keynote pass (2026-11-12; the owner: "not approved by Apple
 // and Tesla standards"). One idea per screen, huge type, white space, a product shot instead of a
@@ -41,11 +43,6 @@ const Home3: React.FC = () => {
   }, [content]);
 
   const seo = content?.seo;
-  const mvp = content?.mvpPromotion;
-  const tiers = content?.pricingTiers;
-  const buildPrice = Number(mvp?.price?.replace(/[^0-9.]/g, '')) || 4999;
-  const plus = tiers?.tiers.find((t) => t.highlighted) ?? tiers?.tiers[0];
-  const lowest = tiers?.tiers.reduce((m, t) => Math.min(m, t.price), Infinity);
   const quote = content?.testimonials?.find((t) => /Residential/i.test(t.position));
 
   const go = (where: string) => () => { trackCTAClick('v3_try', where); openTry(); };
@@ -77,13 +74,10 @@ const Home3: React.FC = () => {
         <meta property="twitter:card" content="summary_large_image" />
         <link rel="canonical" href="https://digitalcraftai.com/" />
         {seo && <script type="application/ld+json">{JSON.stringify({ ...ORGANIZATION_SCHEMA, description: seo.description })}</script>}
-        {tiers && (
-          <script type="application/ld+json">{JSON.stringify({
-            '@context': 'https://schema.org', '@type': 'Product', name: PRODUCT_NAME, description: tiers.subheadline,
-            brand: { '@type': 'Brand', name: 'Digital Craft AI' }, url: 'https://digitalcraftai.com',
-            offers: tiers.tiers.map((t) => ({ '@type': 'Offer', name: t.name, description: t.description, price: String(t.price), priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: t.ctaLink, category: t.period })),
-          })}</script>
-        )}
+        <script type="application/ld+json">{JSON.stringify({
+          '@context': 'https://schema.org', '@type': 'Product', name: PRODUCT_NAME, description: OFFER_LINE,
+          brand: { '@type': 'Brand', name: 'Digital Craft AI' }, url: 'https://digitalcraftai.com', offers: offerSchema(),
+        })}</script>
       </Helmet>
       <Navbar />
 
@@ -167,7 +161,7 @@ const Home3: React.FC = () => {
           <h2 className="k-in k-h2 k-pane-l mb-4 text-center">What missed calls cost you.</h2>
           <p className="k-in k-lead k-pane-l mx-auto mb-14 max-w-[28ch] text-center md:mb-20">Move the sliders. Your numbers, your answer.</p>
           <div className="k-in k-spread-card rounded-[32px] bg-white p-8 md:p-14">
-            <Savings className="k-spread" buildPrice={buildPrice} monthly={plus?.price ?? 999} onAction={go('savings')} />
+            <Savings className="k-spread" buildPrice={0} monthly={OFFER.full.price} onAction={go('savings')} />
           </div>
         </div>
       </section>
@@ -195,25 +189,15 @@ const Home3: React.FC = () => {
       <section id="pricing" className="scroll-mt-20 bg-[#f5f5f7] px-5 py-28 text-center md:py-40">
         <div className="k-in k-spread">
           <div>
-            <h2 className="k-h2 mb-4">{mvp?.price ?? '$4,999'}. Live in two weeks.</h2>
-            <p className="k-lead mx-auto mb-10 max-w-[32ch]">One fixed price to build it. You own the code. Keep it running from ${Number.isFinite(lowest) ? lowest : 399}/month.</p>
+            <h2 className="k-h2 mb-4">We set it up. You keep the results.</h2>
+            <p className="k-lead mx-auto mb-10 max-w-[34ch]">Setup is included in your first month. Then {usd(OFFER.core.price)} or {usd(OFFER.full.price)} a month, or a share of what we save you. {OFFER.term}</p>
           </div>
           <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
             <a href={CALENDLY} target="_blank" rel="noopener noreferrer" onClick={() => trackCTAClick('mvp_cta', 'v3_pricing')} className="k-pill k-pill-dark">Book a free 30-minute call</a>
             <button type="button" onClick={go('pricing')} className="k-link">Try it first <Chev /></button>
           </div>
         </div>
-        {tiers && (
-          <div className="k-in k-spread mx-auto mt-16 grid max-w-[900px] gap-4 sm:grid-cols-3">
-            {tiers.tiers.map((t) => (
-              <div key={t.name} className={`rounded-[24px] bg-white p-7 text-left ${t.highlighted ? 'ring-2 ring-aurora' : ''}`}>
-                <div className="mb-1 text-[15px] font-semibold text-[#6e6e73]">{t.name}{t.highlighted && <span className="ml-2 text-aurora">Most popular</span>}</div>
-                <div className="v3-num text-[40px] font-semibold tracking-[-0.04em]">${t.price.toLocaleString('en-US')}<span className="text-[17px] font-normal text-[#86868b]">/mo</span></div>
-                <div className="mt-2 text-[15px] text-[#6e6e73]">{t.features.slice(0, 2).join(' · ')}</div>
-              </div>
-            ))}
-          </div>
-        )}
+        <div className="k-in k-spread mx-auto mt-16 max-w-[1100px]"><OfferCards where="v3_pricing" /></div>
       </section>
 
       {/* ── 7 · the close ───────────────────────────────────────────────────────────────── */}

@@ -15,6 +15,8 @@ import { TryField, BookCall, StickyTry } from './Cta';
 import { CALENDLY, VERTICALS } from './verticals';
 import { useFold } from './fold';
 import Sentences from './Sentences';
+import { ShareCard } from './Offer';
+import { OFFER } from '@/data/offer';
 
 // The keynote template every industry page renders (2026-11-12, after the homepage; the owner's bar is
 // "Apple and Tesla standards"): one idea per screen, huge type, a product shot, the visitor's own
@@ -51,7 +53,6 @@ const IndustryLanding: React.FC<{ data: IndustryKeynote; belowHero?: React.React
   const hub = v?.hub ?? `/${d.key}/demo`;
   const tryIt = (where: string) => () => { trackCTAClick('v3_try', `${d.key}_${where}`); openTry({ vertical: d.key }); };
   const open = form === 'open';
-  const mvp = content?.mvpPromotion;
 
   const words = (
     <div className={open ? '' : 'text-center'}>
@@ -118,7 +119,7 @@ const IndustryLanding: React.FC<{ data: IndustryKeynote; belowHero?: React.React
           <h2 className="k-in k-h2 k-pane-l mb-4 text-center">What it&rsquo;s worth to you.</h2>
           <p className="k-in k-lead k-pane-l mx-auto mb-14 max-w-[28ch] text-center md:mb-20">Move the sliders. Your numbers, your answer.</p>
           <div className="k-in k-spread-card rounded-[32px] bg-white p-8 md:p-14">
-            <Savings className="k-spread" defaultJob={d.job.value} jobLabel={d.job.label} buildPrice={Number(mvp?.price?.replace(/[^0-9.]/g, '')) || 4999} onAction={tryIt('savings')} />
+            <Savings className="k-spread" defaultJob={d.job.value} jobLabel={d.job.label} buildPrice={0} monthly={OFFER.full.price} onAction={tryIt('savings')} />
           </div>
         </div>
       </section>
@@ -126,9 +127,9 @@ const IndustryLanding: React.FC<{ data: IndustryKeynote; belowHero?: React.React
       {/* 5 · plans */}
       {d.plans.length > 0 && (
         <section id="pricing" className="k-wide mx-auto max-w-[1180px] scroll-mt-20 px-5 py-28 md:py-40">
-          <h2 className="k-in k-h2 k-pane-l mb-4 text-center">Pick a plan.</h2>
-          <p className="k-in k-lead k-pane-l mx-auto mb-14 max-w-[32ch] text-center md:mb-20">{d.plansNote ?? 'Live in two weeks. No long-term contract.'}</p>
-          <div className={`k-in k-spread grid gap-4 md:gap-5 ${d.plans.length === 3 ? 'md:grid-cols-3' : d.plans.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-4'}`}>
+          <h2 className="k-in k-h2 k-pane-l mb-4 text-center">Pick how you pay.</h2>
+          <p className="k-in k-lead k-pane-l mx-auto mb-14 max-w-[32ch] text-center md:mb-20">{d.plansNote ?? `${OFFER.setup} ${OFFER.term}`}</p>
+          <div className={`k-in k-spread grid gap-4 md:gap-5 ${'md:grid-cols-3'}`}>
             {d.plans.map((p) => (
               <div key={p.name} className={`flex flex-col rounded-[28px] p-8 md:p-10 ${p.highlight ? 'bg-[#1d1d1f] text-white' : 'bg-[#f5f5f7]'}`}>
                 <div className={`mb-1 text-[15px] font-semibold ${p.highlight ? 'text-[#7BE3C3]' : 'text-aurora'}`}>{p.highlight ? 'Most popular' : ' '}</div>
@@ -145,8 +146,9 @@ const IndustryLanding: React.FC<{ data: IndustryKeynote; belowHero?: React.React
                 <a href={CALENDLY} target="_blank" rel="noopener noreferrer" onClick={() => trackCTAClick(`tier_${p.name.toLowerCase()}`, `${d.key}_pricing`)} className={`k-pill mt-auto ${p.highlight ? 'bg-white text-[#1d1d1f] hover:bg-[#f5f5f7]' : 'k-pill-dark'}`}>Start with {p.name}</a>
               </div>
             ))}
+            <ShareCard where={`${d.key}_pricing`} />
           </div>
-          <p className="k-in mt-8 text-center text-[15px] text-[#6e6e73]">Every plan starts with a free 30-minute call. Live in two weeks. Cancel anytime.</p>
+          <p className="k-in mt-8 text-center text-[15px] text-[#6e6e73]">Every plan starts with a free 30-minute call. Setup is on us, live in about two weeks.</p>
         </section>
       )}
 

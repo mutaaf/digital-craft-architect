@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { trackEvent } from '@/utils/analytics';
+import { OFFER } from '@/data/offer';
 
 // "What it's worth to you": the visitor's own numbers in, their outcome out. It's an estimate and
 // says so; the assumptions are printed under it, and nothing here is a claim about a client.
@@ -23,7 +24,7 @@ const Slider: React.FC<{ id: string; label: string; value: number; min: number; 
   </div>
 );
 
-const Savings: React.FC<Props> = ({ buildPrice = 4999, monthly = 999, defaultJob = 3000, jobLabel = 'Your average job', onAction, actionLabel = (m: string) => `See how to get ${m} back`, className = '' }) => {
+const Savings: React.FC<Props> = ({ buildPrice = 0, monthly = OFFER.full.price, defaultJob = 3000, jobLabel = 'Your average job', onAction, actionLabel = (m: string) => `See how to get ${m} back`, className = '' }) => {
   const [missed, setMissed] = useState(6);
   const [job, setJob] = useState(defaultJob);
   const [hours, setHours] = useState(10);
@@ -61,7 +62,7 @@ const Savings: React.FC<Props> = ({ buildPrice = 4999, monthly = 999, defaultJob
         {onAction && <button type="button" onClick={onAction} className="k-pill k-pill-brand mt-8">{typeof actionLabel === 'function' ? actionLabel(money(r.revenue + r.time)) : actionLabel} <ArrowRight size={17} /></button>}
         {onAction && <p className="mt-3 text-[14px] text-[#6e6e73]">Free · No signup · Ready in about 20 seconds</p>}
         <p className="mt-6 text-[12px] leading-snug text-[#6e6e73]">
-          An estimate from your numbers, not a promise. Assumes 1 in 4 recovered leads books, {Math.round(AUTOMATED * 100)}% of admin automated, your hour at ${HOURLY}, a {money(buildPrice)} build and {money(monthly)}/mo.
+          An estimate from your numbers, not a promise. Assumes 1 in 4 recovered leads books, {Math.round(AUTOMATED * 100)}% of admin automated, your hour at ${HOURLY}, {buildPrice > 0 ? `a ${money(buildPrice)} build and ` : 'setup included and '}{money(monthly)}/mo.
         </p>
       </div>
     </div>

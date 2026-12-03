@@ -1,3 +1,4 @@
+import { OFFER, CONTRACT_ANSWER } from './offer';
 import type { IndustryKeynote } from '@/v3/IndustryLanding';
 
 // The words for each industry page on the keynote template (src/v3/IndustryLanding.tsx).
@@ -34,27 +35,18 @@ export const INDUSTRY_KEYNOTE: Record<string, IndustryKeynote> = {
       {
         name: 'Starter',
         price: '$500',
-        was: '$800',
         for: 'For solo contractors and small crews',
         features: ['AI Lead Responder chatbot', 'Review & reputation automation', 'AI social media content (8 posts/mo)', 'Monthly performance report', 'Email support'],
       },
       {
         name: 'Growth',
-        price: '$1,500',
-        was: '$2,500',
+        price: '$1,000',
         for: 'For growing firms with 5-20 employees',
         features: ['Everything in Starter', 'Smart Estimate Generator', 'CRM integration & lead scoring', 'Lead qualification & routing', 'AI content pipeline (20 posts/mo)', 'Weekly strategy call'],
         highlight: true,
       },
-      {
-        name: 'Scale',
-        price: '$5,000',
-        was: '$8,000',
-        for: 'For established builders and GCs',
-        features: ['Everything in Growth', 'Project Update Bot', 'Custom AI workflows', 'Multi-location support', 'Priority support & dedicated PM', 'Quarterly business review'],
-      },
     ],
-    plansNote: 'Two-week setup. No long-term contract, cancel anytime.',
+    plansNote: `${OFFER.setup} ${OFFER.term}`,
     faqs: [
       {
         q: 'Will my crew need to learn new software?',
@@ -74,7 +66,7 @@ export const INDUSTRY_KEYNOTE: Record<string, IndustryKeynote> = {
       },
       {
         q: 'What\'s the contract length?',
-        a: 'Month-to-month. No long-term contracts. We earn your business every month by delivering results.',
+        a: CONTRACT_ANSWER,
       },
       {
         q: 'What makes you different from a marketing agency?',
@@ -110,28 +102,19 @@ export const INDUSTRY_KEYNOTE: Record<string, IndustryKeynote> = {
     plans: [
       {
         name: 'Solo Agent',
-        price: '$1,000',
-        was: '$1,500',
+        price: '$500',
         for: 'For individual agents building their brand',
         features: ['AI Lead Qualifier chatbot', 'Review & reputation automation', 'Automated CMA reports', 'Monthly performance report', 'Email support'],
       },
       {
         name: 'Team',
-        price: '$3,000',
-        was: '$5,000',
+        price: '$1,000',
         for: 'For teams with 3-10 agents',
         features: ['Everything in Solo Agent', 'Seller Outreach AI', 'CRM integration & lead routing', 'AI Voice Negotiator', 'Weekly strategy call', 'Priority support'],
         highlight: true,
       },
-      {
-        name: 'Brokerage',
-        price: '$10,000',
-        was: '$15,000',
-        for: 'For brokerages and large teams',
-        features: ['Everything in Team', 'Custom AI workflows per agent', 'Multi-office support', 'Dedicated account manager', 'White-label branding', 'Quarterly business review'],
-      },
     ],
-    plansNote: 'Two-week setup. No long-term contract, cancel anytime.',
+    plansNote: `${OFFER.setup} ${OFFER.term}`,
     faqs: [
       {
         q: 'Does it work with my MLS?',
@@ -151,7 +134,7 @@ export const INDUSTRY_KEYNOTE: Record<string, IndustryKeynote> = {
       },
       {
         q: 'What\'s the contract length?',
-        a: 'Month-to-month. No long-term contracts. We earn your business every month by delivering results.',
+        a: CONTRACT_ANSWER,
       },
       {
         q: 'How is this different from a marketing agency?',
@@ -187,27 +170,18 @@ export const INDUSTRY_KEYNOTE: Record<string, IndustryKeynote> = {
       {
         name: 'Solo Operator',
         price: '$500',
-        was: '$800',
         for: 'For one-truck operations',
         features: ['AI Service Call Qualifier', 'Review & follow-up automation', 'Basic appointment reminders (SMS)', 'Monthly performance report', 'Email support'],
       },
       {
         name: 'Growing Team',
-        price: '$1,500',
-        was: '$2,500',
+        price: '$1,000',
         for: 'For companies with 3-10 technicians',
         features: ['Everything in Solo Operator', 'Smart Estimate Generator', 'Multi-touch appointment reminders', 'CRM integration & lead scoring', 'AI voice follow-up calls', 'Weekly strategy call'],
         highlight: true,
       },
-      {
-        name: 'Multi-Crew',
-        price: '$5,000',
-        was: '$8,000',
-        for: 'For established companies running multiple crews',
-        features: ['Everything in Growing Team', 'Multi-location dispatch support', 'Custom AI workflows per trade', 'Waitlist management & auto-fill', 'Priority support & dedicated PM', 'Quarterly business review'],
-      },
     ],
-    plansNote: 'Two-week setup. No long-term contract, cancel anytime.',
+    plansNote: `${OFFER.setup} ${OFFER.term}`,
     faqs: [
       {
         q: 'Does this work for HVAC, plumbing, and electrical?',
@@ -227,7 +201,7 @@ export const INDUSTRY_KEYNOTE: Record<string, IndustryKeynote> = {
       },
       {
         q: 'What\'s the contract length?',
-        a: 'Month-to-month. No long-term contracts. We earn your business every month by delivering results.',
+        a: CONTRACT_ANSWER,
       },
       {
         q: 'Can my technicians use this in the field?',
@@ -273,14 +247,8 @@ export const INDUSTRY_KEYNOTE: Record<string, IndustryKeynote> = {
         features: ['Everything in Solo Vendor', 'AI Voice Booking Agent', 'CRM integration & lead scoring', 'AI content pipeline (20 posts/mo)', 'Weekly strategy call'],
         highlight: true,
       },
-      {
-        name: 'Agency / Multi-Vendor',
-        price: '$2,000',
-        for: 'For agencies and multi-vendor operations',
-        features: ['Everything in Growing Team', 'Multi-vendor support', 'Custom AI workflows', 'White-label branding', 'Dedicated PM & quarterly review'],
-      },
     ],
-    plansNote: 'Two-week setup. No long-term contract, cancel anytime.',
+    plansNote: `${OFFER.setup} ${OFFER.term}`,
     faqs: [
       {
         q: 'Does it work for all event types, not just weddings?',
@@ -300,7 +268,7 @@ export const INDUSTRY_KEYNOTE: Record<string, IndustryKeynote> = {
       },
       {
         q: 'What\'s the contract length?',
-        a: 'Month-to-month. No long-term contracts. We earn your business every month by delivering results.',
+        a: CONTRACT_ANSWER,
       },
       {
         q: 'How is this different from a marketing agency?',
@@ -336,27 +304,18 @@ export const INDUSTRY_KEYNOTE: Record<string, IndustryKeynote> = {
       {
         name: 'Solo Practice',
         price: '$500',
-        was: '$800',
         for: 'For solo practitioners and small clinics',
         features: ['AI Patient Intake Qualifier', 'Automated appointment reminders (SMS + email)', 'Basic recall outreach (quarterly)', 'Monthly performance report', 'Email support'],
       },
       {
         name: 'Group Practice',
-        price: '$1,500',
-        was: '$2,500',
+        price: '$1,000',
         for: 'For multi-provider practices with 5-20 staff',
         features: ['Everything in Solo Practice', 'Smart Appointment Scheduler with EHR sync', 'AI Voice Appointment Reminders', 'Advanced recall system (monthly cadence)', 'Waitlist management & cancellation backfill', 'Weekly strategy call'],
         highlight: true,
       },
-      {
-        name: 'Multi-Office',
-        price: '$5,000',
-        was: '$8,000',
-        for: 'For healthcare groups with multiple locations',
-        features: ['Everything in Group Practice', 'Multi-location scheduling & recall', 'Custom AI workflows per department', 'HL7/FHIR integration support', 'Priority support & dedicated PM', 'Quarterly business review'],
-      },
     ],
-    plansNote: 'HIPAA-compliant setup and a BAA on every plan. No long-term contract.',
+    plansNote: `HIPAA-compliant setup and a BAA on every plan. ${OFFER.term}`,
     faqs: [
       {
         q: 'Is the system HIPAA compliant?',
@@ -376,7 +335,7 @@ export const INDUSTRY_KEYNOTE: Record<string, IndustryKeynote> = {
       },
       {
         q: 'What\'s the contract length?',
-        a: 'Month-to-month. No long-term contracts. We earn your business every month by delivering measurable reductions in no-shows, faster intake, and improved recall compliance.',
+        a: CONTRACT_ANSWER,
       },
       {
         q: 'Can the AI handle appointment rescheduling?',
@@ -412,27 +371,18 @@ export const INDUSTRY_KEYNOTE: Record<string, IndustryKeynote> = {
       {
         name: 'Solo Attorney',
         price: '$500',
-        was: '$800',
         for: 'For solo practitioners and small offices',
         features: ['AI Client Intake Qualifier', 'Smart Consultation Scheduler', 'Automated email follow-ups', 'Monthly performance report', 'Email support'],
       },
       {
         name: 'Small Firm',
-        price: '$1,500',
-        was: '$2,500',
+        price: '$1,000',
         for: 'For firms with 2-10 attorneys',
         features: ['Everything in Solo Attorney', 'AI Voice Outreach Agent', 'CRM integration (Clio, MyCase, etc.)', 'Multi-touch SMS + email sequences', 'Conflict check automation', 'Weekly strategy call'],
         highlight: true,
       },
-      {
-        name: 'Multi-Practice',
-        price: '$5,000',
-        was: '$8,000',
-        for: 'For large firms and multi-practice groups',
-        features: ['Everything in Small Firm', 'Custom intake flows per practice area', 'Multi-location and multi-attorney routing', 'Advanced analytics and attribution', 'Priority support & dedicated PM', 'Quarterly business review'],
-      },
     ],
-    plansNote: 'Two-week setup. No long-term contract, cancel anytime.',
+    plansNote: `${OFFER.setup} ${OFFER.term}`,
     faqs: [
       {
         q: 'Is the AI compliant with attorney-client privilege and confidentiality rules?',
@@ -456,7 +406,7 @@ export const INDUSTRY_KEYNOTE: Record<string, IndustryKeynote> = {
       },
       {
         q: 'What\'s the contract length?',
-        a: 'Month-to-month. No long-term contracts. We earn your business every month by delivering results.',
+        a: CONTRACT_ANSWER,
       },
     ],
   },
@@ -488,27 +438,18 @@ export const INDUSTRY_KEYNOTE: Record<string, IndustryKeynote> = {
       {
         name: 'Single Location',
         price: '$500',
-        was: '$800',
         for: 'For independent restaurants and cafes',
         features: ['AI Reservation & Inquiry Handler', 'Review & reputation automation', 'Automated confirmation & reminder texts', 'Monthly performance report', 'Email support'],
       },
       {
         name: 'Multi-Location',
-        price: '$1,500',
-        was: '$2,500',
+        price: '$1,000',
         for: 'For restaurant groups with 2-10 locations',
         features: ['Everything in Single Location', 'Smart Catering Estimator', 'AI Voice Ordering Agent', 'Cross-location analytics dashboard', 'CRM integration & guest profiles', 'Weekly strategy call'],
         highlight: true,
       },
-      {
-        name: 'Franchise',
-        price: '$5,000',
-        was: '$8,000',
-        for: 'For franchise operations and large chains',
-        features: ['Everything in Multi-Location', 'Guest Communication Bot', 'Custom AI workflows per location', 'Unlimited locations', 'Priority support & dedicated PM', 'Quarterly business review'],
-      },
     ],
-    plansNote: 'Two-week setup. No long-term contract, cancel anytime.',
+    plansNote: `${OFFER.setup} ${OFFER.term}`,
     faqs: [
       {
         q: 'Will the AI work with my existing POS and reservation system?',
@@ -532,7 +473,7 @@ export const INDUSTRY_KEYNOTE: Record<string, IndustryKeynote> = {
       },
       {
         q: 'Is there a long-term contract?',
-        a: 'No. All plans are month-to-month. We earn your business every month by delivering measurable results.',
+        a: CONTRACT_ANSWER,
       },
     ],
   },
@@ -563,28 +504,19 @@ export const INDUSTRY_KEYNOTE: Record<string, IndustryKeynote> = {
     plans: [
       {
         name: 'Single Venue',
-        price: '$400',
-        was: '$650',
+        price: '$500',
         for: 'For single-location play places',
         features: ['AI Party Booking Qualifier chatbot', 'Automated parent follow-up sequences', 'Smart package pricing widget', 'Monthly performance report', 'Email support'],
       },
       {
         name: 'Multi-Venue',
-        price: '$1,200',
-        was: '$2,000',
+        price: '$1,000',
         for: 'For operators with 2-5 locations',
         features: ['Everything in Single Venue', 'Smart Party Package Estimator', 'AI Voice Booking Agent', 'Multi-location booking management', 'Review & reputation automation', 'Weekly strategy call'],
         highlight: true,
       },
-      {
-        name: 'Franchise',
-        price: '$4,000',
-        was: '$6,500',
-        for: 'For franchise networks and large chains',
-        features: ['Everything in Multi-Venue', 'Custom AI workflows per location', 'Centralized analytics dashboard', 'Priority support & dedicated PM', 'CRM integration & lead scoring', 'Quarterly business review'],
-      },
     ],
-    plansNote: 'Two-week setup. No long-term contract, cancel anytime.',
+    plansNote: `${OFFER.setup} ${OFFER.term}`,
     faqs: [
       {
         q: 'Will parents be talking to a robot?',
@@ -604,7 +536,7 @@ export const INDUSTRY_KEYNOTE: Record<string, IndustryKeynote> = {
       },
       {
         q: 'What\'s the contract length?',
-        a: 'Month-to-month. No long-term contracts. We earn your business every month by delivering results.',
+        a: CONTRACT_ANSWER,
       },
       {
         q: 'How quickly can we get started?',
@@ -640,27 +572,18 @@ export const INDUSTRY_KEYNOTE: Record<string, IndustryKeynote> = {
       {
         name: 'Single Studio',
         price: '$500',
-        was: '$800',
         for: 'For single-location gyms and boutique studios',
         features: ['AI Lead Qualifier chatbot', 'Trial member follow-up sequences', 'Class slot fill notifications', 'Monthly performance report', 'Email support'],
       },
       {
         name: 'Multi-Location',
-        price: '$1,500',
-        was: '$2,500',
+        price: '$1,000',
         for: 'For gym chains with 2-10 locations',
         features: ['Everything in Single Studio', 'Smart Membership Estimator', 'AI Member Retention System', 'CRM integration & lead scoring', 'Cross-location member insights', 'Weekly strategy call'],
         highlight: true,
       },
-      {
-        name: 'Franchise',
-        price: '$5,000',
-        was: '$8,000',
-        for: 'For franchise networks and large fitness brands',
-        features: ['Everything in Multi-Location', 'AI Voice Outreach Agent', 'Custom AI workflows per location', 'Multi-brand support', 'Priority support & dedicated PM', 'Quarterly business review'],
-      },
     ],
-    plansNote: 'Two-week setup. No long-term contract, cancel anytime.',
+    plansNote: `${OFFER.setup} ${OFFER.term}`,
     faqs: [
       {
         q: 'Will my front desk staff need to learn new software?',
@@ -680,7 +603,7 @@ export const INDUSTRY_KEYNOTE: Record<string, IndustryKeynote> = {
       },
       {
         q: 'What\'s the contract length?',
-        a: 'Month-to-month. No long-term contracts. We earn your business every month by delivering results.',
+        a: CONTRACT_ANSWER,
       },
       {
         q: 'How is this different from my CRM\'s built-in automation?',
@@ -716,27 +639,18 @@ export const INDUSTRY_KEYNOTE: Record<string, IndustryKeynote> = {
       {
         name: 'Solo Practice',
         price: '$500',
-        was: '$800',
         for: 'For single-location dental practices',
         features: ['AI Patient Intake Qualifier', 'Automated recall text sequences', 'AI appointment reminder calls', 'Monthly performance report', 'Email support'],
       },
       {
         name: 'Group Practice',
-        price: '$1,500',
-        was: '$2,500',
+        price: '$1,000',
         for: 'For multi-provider practices with 5-15 operatories',
         features: ['Everything in Solo Practice', 'Smart Treatment Estimator', 'Insurance pre-verification AI', 'PMS integration (Dentrix, Eaglesoft, Open Dental)', 'Waitlist backfill automation', 'Weekly strategy call'],
         highlight: true,
       },
-      {
-        name: 'DSO / Multi-Office',
-        price: '$5,000',
-        was: '$8,000',
-        for: 'For dental service organizations and multi-location groups',
-        features: ['Everything in Group Practice', 'Multi-location dashboard', 'Custom AI workflows per office', 'Provider-level analytics', 'Priority support & dedicated PM', 'Quarterly business review'],
-      },
     ],
-    plansNote: 'Two-week setup. No long-term contract, cancel anytime.',
+    plansNote: `${OFFER.setup} ${OFFER.term}`,
     faqs: [
       {
         q: 'Is your system HIPAA-compliant?',
@@ -756,7 +670,7 @@ export const INDUSTRY_KEYNOTE: Record<string, IndustryKeynote> = {
       },
       {
         q: 'What\'s the contract length?',
-        a: 'Month-to-month. No long-term contracts. We earn your business every month by delivering results.',
+        a: CONTRACT_ANSWER,
       },
       {
         q: 'Can the AI handle insurance verification questions?',
@@ -791,28 +705,19 @@ export const INDUSTRY_KEYNOTE: Record<string, IndustryKeynote> = {
     plans: [
       {
         name: 'Solo Stylist',
-        price: '$300',
-        was: '$500',
+        price: '$500',
         for: 'For independent stylists and solo chairs',
         features: ['AI Booking Assistant chatbot', 'Automated rebooking reminders', 'No-show reduction system', 'Monthly performance report', 'Email support'],
       },
       {
         name: 'Salon',
         price: '$1,000',
-        was: '$1,700',
         for: 'For salons with 3-10 stylists',
         features: ['Everything in Solo Stylist', 'Smart Service & Package Estimator', 'Retail product recommendation engine', 'Client retention scoring & alerts', 'AI voice outreach for lapsed clients', 'Weekly strategy call'],
         highlight: true,
       },
-      {
-        name: 'Multi-Location',
-        price: '$3,500',
-        was: '$5,500',
-        for: 'For salon groups and franchise locations',
-        features: ['Everything in Salon', 'Multi-location dashboard & reporting', 'Custom AI workflows per location', 'Centralized client database', 'Priority support & dedicated PM', 'Quarterly business review'],
-      },
     ],
-    plansNote: 'Two-week setup. No long-term contract, cancel anytime.',
+    plansNote: `${OFFER.setup} ${OFFER.term}`,
     faqs: [
       {
         q: 'Will my stylists need to learn new software?',
@@ -832,7 +737,7 @@ export const INDUSTRY_KEYNOTE: Record<string, IndustryKeynote> = {
       },
       {
         q: 'What\'s the contract length?',
-        a: 'Month-to-month. No long-term contracts. We earn your business every month by keeping your chairs full and your revenue growing.',
+        a: CONTRACT_ANSWER,
       },
       {
         q: 'How is this different from my booking platform\'s built-in reminders?',
@@ -868,27 +773,18 @@ export const INDUSTRY_KEYNOTE: Record<string, IndustryKeynote> = {
       {
         name: 'Single Shop',
         price: '$500',
-        was: '$800',
         for: 'For independent shops and single-bay operations',
         features: ['AI Service Advisor chatbot', 'Review & reputation automation', 'Basic declined-service follow-up', 'Monthly performance report', 'Email support'],
       },
       {
         name: 'Multi-Bay',
-        price: '$1,500',
-        was: '$2,500',
+        price: '$1,000',
         for: 'For multi-bay shops and growing service centers',
         features: ['Everything in Single Shop', 'Transparent Estimate Generator', 'Advanced declined-service recovery (7/30/60 day)', 'Shop management system integration', 'AI voice service reminders', 'Weekly strategy call'],
         highlight: true,
       },
-      {
-        name: 'Dealership',
-        price: '$5,000',
-        was: '$8,000',
-        for: 'For dealership service departments and multi-location groups',
-        features: ['Everything in Multi-Bay', 'DMS integration (CDK, Reynolds, Dealertrack)', 'Multi-location support', 'Custom AI workflows', 'Priority support & dedicated PM', 'Quarterly business review'],
-      },
     ],
-    plansNote: 'Two-week setup. No long-term contract, cancel anytime.',
+    plansNote: `${OFFER.setup} ${OFFER.term}`,
     faqs: [
       {
         q: 'Will my service advisors need to learn new software?',
@@ -908,7 +804,7 @@ export const INDUSTRY_KEYNOTE: Record<string, IndustryKeynote> = {
       },
       {
         q: 'What\'s the contract length?',
-        a: 'Month-to-month. No long-term contracts. We earn your business every month by delivering results.',
+        a: CONTRACT_ANSWER,
       },
       {
         q: 'What makes this different from a CRM or marketing tool?',

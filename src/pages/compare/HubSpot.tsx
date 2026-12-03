@@ -42,7 +42,7 @@ const FEATURES: ComparisonRow[] = [
   { feature: 'Landing Page Builder', dca: 'no', hubspot: 'yes' },
   { feature: 'Dedicated Onboarding Specialist', dca: 'yes', hubspot: 'partial' },
   { feature: 'Monthly Pricing (Entry Tier)', dca: '$500/mo', hubspot: '$20/mo*' },
-  { feature: 'Monthly Pricing (Professional)', dca: '$1,500/mo', hubspot: '$890/mo*' },
+  { feature: 'Monthly Pricing (Professional)', dca: '$1,000/mo', hubspot: '$890/mo*' },
   { feature: 'Onboarding Fee', dca: 'None', hubspot: '$1,500–$3,000' },
 ];
 
