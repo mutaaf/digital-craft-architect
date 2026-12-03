@@ -508,5 +508,18 @@
          masks inputs, no-op on unmapped hosts. The relay drops events without a
          Referer, so never send Referrer-Policy: no-referrer from this site. -->
     <script async src="https://mutaafaziz.com/boxoffice/v1/insights.js"></script>
+    <!-- classic.digitalcraftai.com: this is the site as it was before the v3 redesign went live (2026-12-03),
+         frozen on the `classic` branch. On those hosts only: noindex, and a pill back to the same page on the new site. -->
+    <script>
+      (function () {
+        var h = location.hostname; if (!/^(cto-)?classic\.digitalcraftai\.com$/.test(h)) return;
+        var m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex, nofollow'; document.head.appendChild(m);
+        var to = 'https://' + (h.indexOf('cto-') === 0 ? 'cto.' : '') + 'digitalcraftai.com' + location.pathname + location.search;
+        var a = document.createElement('a'); a.href = to;
+        a.setAttribute('style', 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:2147483000;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 18px;border-radius:999px;background:rgba(11,21,18,.92);color:#fff;font:500 14px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;text-decoration:none;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);backdrop-filter:blur(12px);white-space:nowrap');
+        a.innerHTML = '<span style="opacity:.75">You\u2019re viewing the previous site</span><span style="padding:7px 14px;border-radius:999px;background:#0b7d5e">Switch to the new site \u2192</span>';
+        document.addEventListener('DOMContentLoaded', function () { document.body.appendChild(a); });
+      })();
+    </script>
   </body>
 </html>

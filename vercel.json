@@ -1,21 +1,48 @@
 {
   "headers": [
     {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(cto-)?classic\\.digitalcraftai\\.com"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/vendor/aurora-field@:version/:file",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/feeds.opml",
       "headers": [
-        { "key": "Content-Type", "value": "application/xml; charset=utf-8" }
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        }
       ]
     }
   ],
   "rewrites": [
-    { "source": "/api/chalktalk/:path*", "destination": "https://mutaafaziz.com/chalktalk/api/:path*" },
-    { "source": "/api/:path*", "destination": "/api/:path*" },
+    {
+      "source": "/api/chalktalk/:path*",
+      "destination": "https://mutaafaziz.com/chalktalk/api/:path*"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "/api/:path*"
+    },
     {
       "source": "/:path(construction|realestate|events|setupclaw|blog|classes)(.*)",
       "has": [
@@ -47,6 +74,9 @@
       "source": "/:path(construction|realestate|events|setupclaw|blog|classes)(.*)",
       "destination": "/api/og-html?path=/:path$2"
     },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }
