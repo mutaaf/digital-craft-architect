@@ -76,6 +76,8 @@ test('footer Changelog link points to /changelog from the homepage', async ({ pa
   const response = await page.goto('/', { waitUntil: 'domcontentloaded' });
   expect(response!.status()).toBeLessThan(400);
 
+  // the footer renders once content.json arrives: wait for it rather than reading at domcontentloaded
+  await page.locator('footer a', { hasText: /^Changelog$/i }).first().waitFor({ timeout: 15_000 });
   const changelogLinks = await page
     .locator('footer a', { hasText: /^Changelog$/i })
     .all();

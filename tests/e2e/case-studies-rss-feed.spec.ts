@@ -202,7 +202,8 @@ test('/case-studies HTML page advertises the RSS feed via <link rel="alternate">
     .poll(
       () =>
         page
-          .locator('head link[rel="alternate"][type="application/rss+xml"]')
+          // the page's own feed: index.html's blog feed (/rss.xml) is there before Helmet runs
+          .locator('head link[rel="alternate"][type="application/rss+xml"][href$="/case-studies/rss.xml"]')
           .count(),
       { timeout: 10_000 },
     )

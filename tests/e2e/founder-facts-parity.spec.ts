@@ -60,7 +60,8 @@ test.describe('founder facts parity (ticket 0113)', () => {
     ]);
   });
 
-  for (const path of ['/', '/?force=cto']) {
+  // the founder sections are on the legacy landings (?v=2) since v3
+  for (const path of ['/?v=2', '/?force=cto&v=2']) {
     test(`${path} founder sections carry the canonical name and Disney credential`, async ({
       page,
     }) => {
@@ -79,7 +80,7 @@ test.describe('founder facts parity (ticket 0113)', () => {
   }
 
   test('/ Founder section image alt is the full name', async ({ page }) => {
-    await gotoLanding(page, '/');
+    await gotoLanding(page, '/?v=2');
     await expect(
       page.locator('#about[data-testid="founder-section"] img').first(),
     ).toHaveAttribute('alt', FOUNDER_NAME);
@@ -88,7 +89,7 @@ test.describe('founder facts parity (ticket 0113)', () => {
   test('/?force=cto Champion heading and photo use the full name', async ({
     page,
   }) => {
-    await gotoLanding(page, '/?force=cto');
+    await gotoLanding(page, '/?force=cto&v=2');
     const champion = page.locator('[data-testid="founder-champion"]');
     await expect(champion.locator('h2')).toContainText(FOUNDER_NAME);
     const alt = await champion.locator('img').first().getAttribute('alt');

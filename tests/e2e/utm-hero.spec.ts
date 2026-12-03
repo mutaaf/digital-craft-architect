@@ -22,7 +22,8 @@ async function gotoLanding(page: import('@playwright/test').Page, query: string)
     const msg = `pageerror: ${e.message}`;
     if (!isIgnorable(msg)) errors.push(msg);
   });
-  const response = await page.goto(`/${query}`, { waitUntil: 'domcontentloaded' });
+  const response = // the utm hero swap is on the legacy landing (?v=2) since v3
+  await page.goto(`/${query}${query.includes('?') ? '&' : '?'}v=2`, { waitUntil: 'domcontentloaded' });
   expect(response, 'no response for landing page').not.toBeNull();
   expect(response!.status()).toBeLessThan(400);
   await expect
