@@ -7,6 +7,7 @@ import DemoVideoCards from '@/components/DemoVideoCards';
 import { trackCTAClick, trackDemoClick } from '@/utils/analytics';
 import { CALENDLY } from './verticals';
 import Sentences from './Sentences';
+import Aurora from './Aurora';
 
 // The keynote shell every industry demo hub renders (2026-11-12): a centered promise, the "make it
 // yours" field, then each demo as a big tile you open. Each hub keeps its own <Helmet>, its ?site=
@@ -87,9 +88,10 @@ const DemoHubKeynote: React.FC<{
       </section>
     )}
 
-    <section className="bg-[#1d1d1f] px-5 py-24 text-center text-white md:py-32">
+    <section className="relative isolate overflow-hidden bg-[#06110d] px-5 py-24 text-center text-white md:py-32">
+      <Aurora tone="dark" className="-z-10" />
       <h2 className="k-h2 mx-auto mb-5 max-w-[14ch]">Want this on your website?</h2>
-      <p className="k-lead mx-auto mb-9 max-w-[30ch] !text-[#a1a1a6]">One call to scope it. Live in two weeks.</p>
+      <p className="k-lead mx-auto mb-9 max-w-[30ch] !text-[#a1a1a6]">One call to scope it. We set it up, you keep the results.</p>
       <a href={CALENDLY} target="_blank" rel="noopener noreferrer" onClick={() => trackCTAClick('book_a_call', `${analyticsKey}_demo_hub`)} className="k-pill bg-white text-[#1d1d1f] hover:bg-[#f5f5f7]">Book a free 30-minute call</a>
       <p className="mt-4 text-[14px] text-[#a1a1a6]">Free · 30 minutes · By video</p>
     </section>

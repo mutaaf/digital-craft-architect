@@ -12,6 +12,7 @@ import { useReveal } from './keynote';
 import { CALENDLY } from './verticals';
 import { useFold } from './fold';
 import Sentences from './Sentences';
+import Aurora from './Aurora';
 
 // v3 landing for cto.digitalcraftai.com, the keynote pass (2026-11-12). One idea per screen, huge
 // type, white space; copper is this site's accent. Every number is the CTO site's own
@@ -114,7 +115,8 @@ const Cto3: React.FC = () => {
       )}
 
       {/* ── 6 · engage ──────────────────────────────────────────────────────────────────── */}
-      <section className="bg-[#1d1d1f] px-5 py-28 text-center text-white md:py-44">
+      <section className="relative isolate overflow-hidden bg-[#120c08] px-5 py-28 text-center text-white md:py-44">
+        <Aurora tone="dark" accent="copper" className="-z-10" />
         <div className="k-in">
           <h2 className="k-hero mx-auto mb-6 max-w-[13ch]">A Fortune 100 CTO, <span className="text-[#e89862]">in your corner.</span></h2>
           <p className="k-lead mx-auto mb-10 max-w-[30ch] !text-[#a1a1a6]">Thirty minutes. No pitch. The one system that would move your P&amp;L most this quarter.</p>

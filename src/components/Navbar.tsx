@@ -11,6 +11,7 @@ import { install, share, isStandalone } from '@/v3/pwa';
 import { showIosSteps } from '@/v3/PwaBar';
 import { useFold } from '@/v3/fold';
 import { isCTOHost } from '@/utils/hostVariant';
+import Aurora from '@/v3/Aurora';
 
 interface NavbarProps {
   /** kept for the pages that pass it; every page is on the night deck now */
@@ -105,23 +106,24 @@ const Navbar: React.FC<NavbarProps> = () => {
               Demos <ChevronDown size={15} className={`transition-transform ${demos ? 'rotate-180' : ''}`} />
             </button>
             {demos && (
-              <div className="v3-brackets absolute left-1/2 top-full mt-3 w-[680px] -translate-x-1/2 border border-night-hair bg-night-deck shadow-[0_30px_80px_-30px_rgba(18,24,28,0.25)] animate-fade-in">
-                <div className="grid grid-cols-[1fr_1.55fr] gap-px bg-night-hair">
-                  <div className="flex flex-col justify-between bg-night-deck p-6">
+              <div className="absolute left-1/2 top-full mt-3 w-[700px] -translate-x-1/2 overflow-hidden rounded-[24px] bg-white shadow-[0_40px_100px_-30px_rgba(18,24,28,0.35)] ring-1 ring-black/5 animate-fade-in">
+                <div className="grid grid-cols-[1fr_1.55fr]">
+                  <div className="relative isolate flex flex-col justify-between overflow-hidden bg-[#06110d] p-6 text-white">
+                    <Aurora tone="dark" className="-z-10" motes={80} />
                     <div>
-                      <div className="v3-eyebrow mb-3 flex items-center gap-2"><span className="v3-dot" /> Live</div>
-                      <p className="mb-5 text-lg font-semibold leading-snug text-gray-900">Every demo, answering as <span className="v3-serif italic text-aurora">your</span> company.</p>
+                      <div className="mb-3 flex items-center gap-2 text-[13px] font-medium text-[#7BE3C3]"><span className="h-2 w-2 rounded-full bg-[#7BE3C3]" /> Live</div>
+                      <p className="mb-5 text-[19px] font-semibold leading-snug">Every demo, answering as <span className="v3-serif italic text-[#7BE3C3]">your</span> company.</p>
                     </div>
                     <div className="space-y-2">
-                      <button onClick={() => { setDemos(false); openTry(); }} className="v3-btn v3-btn-aurora w-full text-sm">Try it on my company <ArrowRight size={16} /></button>
-                      <Link to="/demos" className="v3-btn v3-btn-ghost w-full text-sm">All live demos</Link>
+                      <button onClick={() => { setDemos(false); openTry(); }} className="k-pill k-pill-brand w-full !min-h-[44px] text-[15px]">Try it on my company <ArrowRight size={16} aria-hidden /></button>
+                      <Link to="/demos" className="k-pill w-full !min-h-[44px] bg-white/10 text-[15px] text-white hover:bg-white/20">All live demos</Link>
                     </div>
                   </div>
-                  <div className="grid grid-cols-2 gap-px bg-night-hair">
+                  <div className="grid grid-cols-2 content-start gap-1 p-3">
                     {VERTICALS.map((v) => (
-                      <Link key={v.key} to={v.hub} className="flex items-center gap-2.5 bg-night-deck px-4 py-3 text-sm text-gray-700 transition-colors hover:bg-night-raised hover:text-gray-900">
-                        <v.icon size={16} className="shrink-0 text-gray-500" />
-                        {v.label}
+                      <Link key={v.key} to={v.hub} className="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-[15px] text-[#424245] transition-colors hover:bg-[#f5f5f7] hover:text-[#1d1d1f]">
+                        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#f5f5f7]"><v.icon size={15} aria-hidden className="text-aurora" /></span>
+                        <span className="truncate">{v.label}</span>
                       </Link>
                     ))}
                   </div>
@@ -172,11 +174,12 @@ const Navbar: React.FC<NavbarProps> = () => {
           </button>
           )}
           {!cto && <>
-          <div className="v3-eyebrow mb-3">Industries</div>
-          <div className="v3-deck mb-8 !grid-cols-2">
+          <h2 className="mb-3 text-[15px] font-semibold text-[#6e6e73]">Industries</h2>
+          <div className="mb-8 grid grid-cols-2 gap-2">
             {VERTICALS.map((v) => (
-              <Link key={v.key} to={v.path} className="flex min-h-[52px] items-center gap-2.5 px-4 text-[15px] text-gray-800">
-                <v.icon size={16} className="text-gray-500" /> {v.short}
+              <Link key={v.key} to={v.path} className="flex min-h-[52px] items-center gap-3 rounded-2xl bg-[#f5f5f7] px-3.5 text-[15px] font-medium text-[#1d1d1f] active:bg-[#ececf0]">
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white"><v.icon size={15} aria-hidden className="text-aurora" /></span>
+                <span className="truncate">{v.short}</span>
               </Link>
             ))}
           </div>

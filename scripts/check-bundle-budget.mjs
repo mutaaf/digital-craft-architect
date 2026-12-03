@@ -17,7 +17,7 @@ for (const f of files) {
 const problems = [];
 if (total > BUDGET_KB) problems.push(`critical JS is ${total.toFixed(1)} KB gz, budget ${BUDGET_KB} KB`);
 if (/gpteng/.test(html)) problems.push('the Lovable editor script is in the production HTML');
-if (files.some((f) => /charts|recharts|radix|sentry/i.test(f))) problems.push('a heavy chunk (charts/radix/sentry) is preloaded on every page');
+if (files.some((f) => /charts|recharts|radix|sentry|scene|three/i.test(f))) problems.push('a heavy chunk (charts/radix/sentry/three.js aurora) is preloaded on every page');
 for (const f of files) if (/__SENTRY_DEBUG__/.test(readFileSync('dist' + f, 'utf8'))) problems.push(`Sentry SDK is in the critical path (${f}); it must stay lazy`);
 console.log(`${total.toFixed(1).padStart(7)} KB  total critical JS (budget ${BUDGET_KB} KB)`);
 if (problems.length) { console.error('\nBudget failed:\n - ' + problems.join('\n - ')); process.exit(1); }

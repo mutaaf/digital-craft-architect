@@ -21,8 +21,8 @@ const DemoShell: React.FC<{ title: string; company: string; h1: string; intro: s
       <main className={`${wide ? 'max-w-5xl' : 'max-w-3xl'} mx-auto px-5 py-10 sm:px-6 sm:py-14`}>
         <header className="relative mb-10 text-center">
           <div className="mb-4 flex flex-wrap items-center justify-center gap-2">
-            <DataDisclosureChip demoPath={pathname} />
-            <span className="inline-flex min-h-[28px] items-center gap-1 rounded-full bg-[var(--v3-aurora-wash)] px-3 text-[13px] font-medium text-[var(--v3-aurora-deep)]">
+            <DataDisclosureChip demoPath={pathname} className="" />
+            <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[var(--v3-aurora-wash)] px-3 text-[13px] font-medium leading-none text-[var(--v3-aurora-deep)]">
               <Sparkles size={13} aria-hidden /> {title}
             </span>
           </div>

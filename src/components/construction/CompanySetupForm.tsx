@@ -4,10 +4,10 @@ import type { Vertical } from '@/contexts/DemoContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Skeleton } from '@/components/ui/skeleton';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Globe, Loader2, CheckCircle2, Pencil, RotateCcw, AlertCircle } from 'lucide-react';
+import { Globe, CheckCircle2, Pencil, RotateCcw, AlertCircle } from 'lucide-react';
 import type { CompanyProfile } from '@/utils/websiteScraper';
+import { Aurora, AuroraLoader } from '@/v3/Aurora';
 
 const VERTICAL_PLACEHOLDERS: Partial<Record<Vertical, string>> = {
   construction: 'e.g. premierbuilds.com or Premier Builds',
@@ -44,19 +44,9 @@ const CompanySetupForm = () => {
   // Loading state
   if (isLoading) {
     return (
-      <div className="mb-8 rounded-[28px] bg-[#f5f5f7] p-6 sm:p-8 animate-fade-in">
-        <div className="flex items-center gap-3 mb-4">
-          <Loader2 size={20} className="text-primary animate-spin" />
-          <div>
-            <p className="text-sm font-semibold">Analyzing your website...</p>
-            <p className="text-xs text-[#6e6e73]">Scraping content and extracting company info</p>
-          </div>
-        </div>
-        <div className="space-y-3">
-          <Skeleton className="h-4 w-3/4" />
-          <Skeleton className="h-4 w-1/2" />
-          <Skeleton className="h-4 w-2/3" />
-        </div>
+      <div className="relative isolate mb-8 overflow-hidden rounded-[28px] bg-[#f5f5f7] px-6 py-10 animate-fade-in sm:px-8">
+        <Aurora tone="light" className="-z-10" motes={90} strength={0.7} />
+        <AuroraLoader label="Reading your website" sub="Learning your services, your area and how you talk. About twenty seconds." />
       </div>
     );
   }

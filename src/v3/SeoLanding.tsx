@@ -14,6 +14,7 @@ import { CtaPromise, StickyTry } from './Cta';
 import { CALENDLY } from './verticals';
 import { useFold } from './fold';
 import { OFFER } from '@/data/offer';
+import Aurora from './Aurora';
 
 // The keynote template for the long-tail SEO landings (/ai-for-<trade>, 2026-11-12), after
 // IndustryLanding: one idea per screen, huge type, a product shot, the visitor's own numbers.
@@ -130,7 +131,8 @@ export const SeoFaq: React.FC<{ faqs: SeoFaqItem[]; testid?: string; title?: str
 
 /** the one dark surface: the close */
 export const SeoClose: React.FC<{ title: string; line: string; children: React.ReactNode; foot?: React.ReactNode }> = ({ title, line, children, foot }) => (
-  <section className="bg-[#1d1d1f] px-5 py-28 text-center text-white md:py-40">
+  <section className="relative isolate overflow-hidden bg-[#06110d] px-5 py-28 text-center text-white md:py-40">
+    <Aurora tone="dark" className="-z-10" />
     <div className="k-in">
       <h2 className="k-hero mx-auto mb-6 max-w-[12ch]"><Sentences text={title} /></h2>
       <p className="k-lead mx-auto mb-10 max-w-[30ch] !text-[#a1a1a6]">{line}</p>

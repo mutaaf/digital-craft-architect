@@ -17,6 +17,7 @@ import { useFold } from './fold';
 import Sentences from './Sentences';
 import { ShareCard } from './Offer';
 import { OFFER } from '@/data/offer';
+import Aurora from './Aurora';
 
 // The keynote template every industry page renders (2026-11-12, after the homepage; the owner's bar is
 // "Apple and Tesla standards"): one idea per screen, huge type, a product shot, the visitor's own
@@ -175,13 +176,14 @@ const IndustryLanding: React.FC<{ data: IndustryKeynote; belowHero?: React.React
       )}
 
       {/* 7 · the close */}
-      <section className="px-5 py-28 text-center md:py-44">
+      <section className="relative isolate overflow-hidden bg-[#06110d] px-5 py-28 text-center text-white md:py-44">
+        <Aurora tone="dark" className="-z-10" />
         <div className="k-in k-spread">
           <div>
             <h2 className="k-hero mx-auto mb-6 max-w-[12ch]">See it answer as you.</h2>
-            <p className="k-lead mx-auto mb-10 max-w-[30ch]">Your website in. Every {d.name.toLowerCase()} demo, personalized.</p>
+            <p className="k-lead mx-auto mb-10 max-w-[30ch] !text-[#b8c7c0]">Your website in. Every {d.name.toLowerCase()} demo, personalized.</p>
           </div>
-          <TryField where={`${d.key}_close`} vertical={d.key} placeholder={`your${d.business.replace(/\s+/g, '')}.com`} size="normal" />
+          <TryField where={`${d.key}_close`} vertical={d.key} placeholder={`your${d.business.replace(/\s+/g, '')}.com`} size="normal" dark />
         </div>
       </section>
 

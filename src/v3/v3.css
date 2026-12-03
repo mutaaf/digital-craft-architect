@@ -305,3 +305,41 @@ html[data-fold="open"] .k-pane-r form.sm\:flex-row > div { width: 100%; max-widt
 html[data-fold="open"] .k-pane-r form.sm\:flex-row input { width: auto; flex: 1 1 0%; }
 /* the desktop sticky "Build my demo" pill sits on the right page on the Duo open */
 html[data-fold="open"] .k-sticky-try { left: calc(var(--v3-hinge-l) + var(--v3-hinge-w) + (100vw - var(--v3-hinge-l) - var(--v3-hinge-w)) / 2); }
+
+/* ── Aurora (2026-12-03): the glow under the three.js curtains (src/v3/Aurora.tsx), and the loader ── */
+.v3-aurora-glow { position: absolute; inset: -20%; filter: blur(48px); opacity: .9; animation: v3-aurora-drift 18s ease-in-out infinite alternate; }
+.v3-aurora-glow-dark {
+  background:
+    radial-gradient(40% 30% at 25% 70%, rgb(11 125 94 / .55), transparent 70%),
+    radial-gradient(35% 28% at 70% 60%, rgb(43 179 163 / .40), transparent 70%),
+    radial-gradient(30% 22% at 50% 85%, rgb(123 227 195 / .30), transparent 70%);
+}
+.v3-aurora-glow-light {
+  background:
+    radial-gradient(38% 30% at 22% 30%, rgb(123 227 195 / .35), transparent 70%),
+    radial-gradient(34% 26% at 78% 25%, rgb(43 179 163 / .22), transparent 70%),
+    radial-gradient(30% 24% at 55% 60%, rgb(227 245 238 / .9), transparent 70%);
+}
+.v3-aurora-glow-copper.v3-aurora-glow-dark {
+  background:
+    radial-gradient(40% 30% at 28% 70%, rgb(180 90 28 / .45), transparent 70%),
+    radial-gradient(35% 28% at 72% 62%, rgb(11 125 94 / .40), transparent 70%),
+    radial-gradient(30% 22% at 50% 88%, rgb(232 152 98 / .28), transparent 70%);
+}
+@keyframes v3-aurora-drift { from { transform: translate3d(-3%, 2%, 0) scale(1); } to { transform: translate3d(3%, -2%, 0) scale(1.08); } }
+
+.v3-orb { position: relative; display: grid; place-items: center; }
+.v3-orb-ring {
+  position: absolute; inset: 0; border-radius: 9999px;
+  background: conic-gradient(from 0deg, rgb(11 125 94 / 0), rgb(11 125 94 / .9), rgb(123 227 195), rgb(194 97 31 / .8), rgb(11 125 94 / 0));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  animation: v3-spin 1.1s linear infinite;
+}
+.v3-orb::before { content: ''; position: absolute; inset: -40%; border-radius: 9999px; background: radial-gradient(closest-side, rgb(123 227 195 / .45), transparent); filter: blur(10px); animation: v3-breathe 2.2s ease-in-out infinite; }
+.v3-orb-core { position: relative; display: grid; place-items: center; width: 74%; height: 74%; border-radius: 9999px; background: #fff; box-shadow: 0 8px 24px -12px rgb(0 0 0 / .25); }
+.v3-orb-core > svg { display: block; }
+@keyframes v3-spin { to { transform: rotate(360deg); } }
+@keyframes v3-breathe { 0%, 100% { opacity: .55; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.05); } }
+@media (prefers-reduced-motion: reduce) { .v3-aurora-glow, .v3-orb-ring, .v3-orb::before { animation: none; } }
+.v3-orb-dot::after { content: ''; width: 34%; height: 34%; transform: rotate(45deg); border-radius: 2px; background: var(--v3-copper); box-shadow: 0 0 12px rgb(194 97 31 / .5); }

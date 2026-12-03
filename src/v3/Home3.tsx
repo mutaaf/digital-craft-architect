@@ -18,6 +18,7 @@ import { CALENDLY } from './verticals';
 import { useFold } from './fold';
 import { OfferCards } from './Offer';
 import { OFFER, OFFER_LINE, usd, offerSchema } from '@/data/offer';
+import Aurora from './Aurora';
 
 // v3 landing for digitalcraftai.com, the keynote pass (2026-11-12; the owner: "not approved by Apple
 // and Tesla standards"). One idea per screen, huge type, white space, a product shot instead of a
@@ -186,7 +187,8 @@ const Home3: React.FC = () => {
       </section>
 
       {/* ── 6 · the price ───────────────────────────────────────────────────────────────── */}
-      <section id="pricing" className="scroll-mt-20 bg-[#f5f5f7] px-5 py-28 text-center md:py-40">
+      <section id="pricing" className="relative isolate scroll-mt-20 overflow-hidden bg-[#f5f5f7] px-5 py-28 text-center md:py-40">
+        <Aurora tone="light" className="-z-10 opacity-80" motes={160} strength={0.8} />
         <div className="k-in k-spread">
           <div>
             <h2 className="k-h2 mb-4">We set it up. You keep the results.</h2>
@@ -201,13 +203,14 @@ const Home3: React.FC = () => {
       </section>
 
       {/* ── 7 · the close ───────────────────────────────────────────────────────────────── */}
-      <section className="px-5 py-28 text-center md:py-44">
+      <section className="relative isolate overflow-hidden bg-[#06110d] px-5 py-28 text-center text-white md:py-44">
+        <Aurora tone="dark" className="-z-10" />
         <div className="k-in k-spread">
           <div>
             <h2 className="k-hero mx-auto mb-6 max-w-[12ch]">See it answer as you.</h2>
-            <p className="k-lead mx-auto mb-10 max-w-[28ch]">Your website in. Every demo, personalized. Twenty seconds.</p>
+            <p className="k-lead mx-auto mb-10 max-w-[28ch] !text-[#b8c7c0]">Your website in. Every demo, personalized. Twenty seconds.</p>
           </div>
-          <TryField where="home_close" size="normal" />
+          <TryField where="home_close" size="normal" dark />
         </div>
       </section>
 

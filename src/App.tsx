@@ -11,6 +11,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { DemoContextProvider } from "./contexts/DemoContext";
 import { recordVisitToday } from "./utils/visitStreakStore";
 import V3Chrome from "./v3/Chrome";
+import { RouteLoader } from './v3/Aurora';
 
 // Route-level code-splitting (ticket: route-code-splitting). Every page below
 // the eagerly-loaded landing shell (Index / IndexV2) is lazy-loaded so the
@@ -212,14 +213,7 @@ const LandingRoot: React.FC = () => {
 // it occupies the same vertical space the page will, avoiding cumulative layout
 // shift (the project has a Lighthouse CLS budget) while a route chunk loads.
 const RouteFallback = () => (
-  <div
-    className="flex min-h-screen items-center justify-center bg-background"
-    role="status"
-    aria-label="Loading"
-  >
-    <div className="h-8 w-8 animate-spin rounded-full border-2 border-muted border-t-primary" />
-    <span className="sr-only">Loading</span>
-  </div>
+  <div className="flex min-h-screen items-center justify-center bg-white"><RouteLoader /></div>
 );
 
 const App = () => {
