@@ -52,6 +52,59 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'ai-construction-companies-review-generation-2026',
+    title: 'Why Your Best Jobs Never Show Up on Google Reviews',
+    description: 'Homeowners judge contractors on recent reviews before they ever call. See how AI closes the gap between a finished job and a published review.',
+    date: '2026-12-07',
+    author: 'DigitalCraft AI',
+    readTime: '5 min read',
+    tags: ['Construction', 'Reviews', 'AI Automation'],
+    content: `
+<p>A crew finishes a remodel, the homeowner is thrilled, everyone shakes hands, and the truck pulls out of the driveway. Three months later that same homeowner still has not left a review, and your Google listing looks exactly like it did before the job started.</p>
+
+<p>This is not a sign the client was unhappy. It is that asking for a review during a walkthrough, when hands are dirty and the next job is already waiting, gets forgotten the moment everyone goes their separate ways. The contractors with strong review counts are not doing better work than you. They are better at asking at the right moment and following through.</p>
+
+<h2>Reviews Decide Who Gets the Call</h2>
+
+<p>A homeowner comparing contractors for a kitchen remodel or a roof replacement rarely has a name in mind already. They search, see three or four options, and the review count and star rating are often the only signal they have before they call. A thin or stale review page reads as smaller and less established, even when the actual work matches the competitor above it.</p>
+
+<p>Run the math on your own numbers. If a stronger review page moves even a small share of those searchers to call you instead of scrolling past, that is extra estimate requests you were not getting, with no change to your ad spend. It is the same logic behind most of the <a href="/construction">AI tools built for construction companies</a>: small gains at the top of the funnel add up once they run without someone having to remember to do them.</p>
+
+<h2>Why the Manual Ask Falls Apart</h2>
+
+<p>Most crews try the obvious fix: a line on the invoice, a verbal ask at the final walkthrough, a sticky note to follow up later. All three rely on someone remembering twice, once to ask and once to send the link. On a jobsite where the next project is already behind schedule, that second step gets dropped.</p>
+
+<p>The contractors who build a steady stream of reviews are not asking harder. They have made the ask automatic, timed to land right after the moment the client is happiest, instead of whenever someone in the office finally has a free afternoon.</p>
+
+<h2>What an Automated Review Flow Looks Like</h2>
+
+<p>The mechanism is simple. When a job is marked complete, a text or <a href="/construction/demo/reviews">AI follow-up</a> goes out shortly after, timed to land while the finished work is still fresh and visible. It asks how the job went before it ever mentions a review. A client who responds positively gets a direct link to your Google review page. A client who flags a concern gets routed straight to your office instead, so a complaint about a punch-list item never ends up posted in public first.</p>
+
+<p>That filtering step is what protects your rating while the review count climbs. Asking every client without checking in first is how a company ends up with an avoidable one-star review sitting next to forty good ones.</p>
+
+<h2>Timing Beats the Script</h2>
+
+<p>The exact wording of the request matters far less than when it shows up. A request sent the same day a client walks the finished job lands differently than the same message sent two weeks later as a generic email blast. Timing it to the moment of highest satisfaction, not to whenever the office gets around to it, is what separates companies with a steady trickle of new reviews from companies with a cluster of old ones and nothing recent.</p>
+
+<h2>Recent Reviews Do More Than Old Ones</h2>
+
+<p>A prospective client researching contractors reads the newest reviews first, not just the overall star average. A page with nothing posted in the last six months looks inactive even if the average rating is strong. A steady run of fresh reviews, naming the actual project type and crew, tells that homeowner you are busy and reliable right now, which is exactly what they want from someone about to spend five figures in their house.</p>
+
+<h2>Where to Start</h2>
+
+<p>You do not need a new system to begin. Pick the moment your clients are happiest, usually the final walkthrough or the day the permit closes out, and put an automated, filtered review request right there. Expand to other project milestones once you can see the review count moving.</p>
+
+<p>If your review page still shows the same names it did a year ago, that gap is not about the quality of your work. It is about what happens, or does not happen, in the days after the truck leaves the driveway.</p>
+
+<hr />
+<div style="background: #f0f9ff; border-radius: 8px; padding: 20px; margin-top: 24px;">
+  <strong>Ready to turn finished jobs into public reviews?</strong>
+  <p style="margin: 8px 0;">See how an AI follow-up flow asks at the right moment, every time, without adding a step to your crew's day.</p>
+  <a href="https://calendly.com/mutaaf" target="_blank" rel="noopener noreferrer">Book a Free AI Audit</a> · <a href="/construction/demo">Try Our Live Demos</a>
+</div>
+`,
+  },
+  {
     slug: 'ai-fitness-studios-review-generation-2026',
     title: 'How Fitness Studios Turn Great Classes Into 5-Star Reviews',
     description: 'Members who love a class rarely leave a review on their own. See how AI follow-up calls and texts turn satisfied members into public reviews.',
