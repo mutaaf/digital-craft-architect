@@ -52,6 +52,61 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'ai-event-planners-post-event-reviews-referrals-2026',
+    title: 'How Event Planners Turn a Great Event Into a 5-Star Review',
+    description: 'A client who loved their event will usually forget to leave a review. Here is how AI closes that gap with a timed, automated check-in.',
+    date: '2026-12-09',
+    author: 'DigitalCraft AI',
+    readTime: '5 min read',
+    tags: ['Event Planning', 'Reviews', 'Referrals', 'AI Automation'],
+    content: `
+<p>The event ends, the venue is cleared out, and the client sends you a glowing text the next morning thanking you for everything. Then three weeks pass and that review never shows up on Google. You did the work to earn it. You just never asked at the moment it mattered.</p>
+
+<p>Event planners lose more reviews to timing than to bad service. The window where a client is grateful enough to write something nice is short, and it closes the moment real life takes over: thank-you notes to write, vendors to pay, photos to sort through from the actual event.</p>
+
+<h2>The Feedback Window Closes Fast</h2>
+
+<p>Right after the event, a client's experience is fresh and the emotion is high. A week later, that same client remembers the event fondly but the urge to act on it has faded. By the time you remember to follow up, usually when you are planning your next quarter's marketing, the moment is gone.</p>
+
+<p>Manually tracking "who do I need to ask for a review" across a dozen weddings, galas, and corporate retreats a season is not a system. It is a list that lives in someone's head, and it falls apart the first time that person takes a week off.</p>
+
+<h2>Why a Generic Thank-You Email Does Not Work</h2>
+
+<p>Most planners already send a thank-you note. Few of them actually ask for a review in that note, and fewer still ask at the right time with the right link. A review request buried in paragraph four of a thank-you email gets skipped. A review request sent the same day you are both exhausted from load-out feels tone-deaf.</p>
+
+<p>The fix is not more effort. It is better timing, and timing is exactly what automation handles well.</p>
+
+<h2>What an Automated Post-Event Check-In Actually Does</h2>
+
+<p>An <a href="/events/demo/voice-booking">AI follow-up agent</a> can reach out 24 to 48 hours after the event, once the dust has settled but before the memory fades. It asks a simple question: how did everything go? A client who answers positively gets routed straight to a review link for Google or The Knot. A client who hints at a problem gets routed to you privately, so you can fix it before it ever becomes public.</p>
+
+<p>That second part matters as much as the first. You want the unhappy client talking to you, not to the internet. An automated check-in that only chases five-star reviews and ignores complaints is not protecting your reputation, it is hiding a problem until a stranger finds it first.</p>
+
+<p>The same system can space out the ask. Not every client wants to be contacted the day after their event, so a short delay with a single, well-timed message beats three reminders sent too soon.</p>
+
+<h2>Reviews Compound Into Referrals</h2>
+
+<p>Run the arithmetic on your own book of business. If you plan 20 events a year and only a third of satisfied clients ever get asked for a review at the right moment, you are sitting on a dozen or more reviews you earned but never collected. Each one makes the next inquiry's decision easier, because a prospective client comparing three planners almost always clicks through to recent reviews before they ever call.</p>
+
+<p>Referrals follow the same pattern. A client who gets asked "who else should know about us" while they are still happy will often name a sibling, a colleague, or a corporate contact on the spot. Wait a month and that same question gets a shrug. The mechanism is identical to the review ask: catch the moment, make it easy, and let the system handle the timing you would otherwise forget.</p>
+
+<h2>Where This Fits Next to Your Other Automation</h2>
+
+<p>If you already use AI to <a href="/events/demo/proposal">generate proposals</a> or qualify inquiries after hours, a post-event check-in is the natural bookend. It closes the loop the inquiry opened: a lead came in, you booked the event, you delivered, and now the system makes sure that success actually shows up where your next client will see it.</p>
+
+<p>None of this replaces doing great work. It just makes sure the proof of that work ends up somewhere a stranger searching for a planner can find it.</p>
+
+<p><a href="/events">See how AI fits into event planning</a> or <a href="/events/demo">try the live demos</a>.</p>
+
+<hr />
+<div style="background: #f0f9ff; border-radius: 8px; padding: 20px; margin-top: 24px;">
+  <strong>Ready to stop losing reviews to bad timing?</strong>
+  <p style="margin: 8px 0;">Let AI check in with every client right when they are happiest, so the review actually gets written.</p>
+  <a href="https://calendly.com/mutaaf" target="_blank" rel="noopener noreferrer">Book a Free AI Audit</a> · <a href="/events/demo">Try Our Live Demos</a>
+</div>
+`,
+  },
+  {
     slug: 'ai-construction-companies-review-generation-2026',
     title: 'Why Your Best Jobs Never Show Up on Google Reviews',
     description: 'Homeowners judge contractors on recent reviews before they ever call. See how AI closes the gap between a finished job and a published review.',
