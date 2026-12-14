@@ -52,6 +52,57 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'ai-construction-invoice-generator-faster-payment',
+    title: "The Invoice Delay That's Quietly Draining Your Cash Flow",
+    description: "Contractors finish the job, then sit on the invoice for days. Here's how instant, branded invoicing closes that gap and speeds up payment.",
+    date: '2026-12-14',
+    author: 'DigitalCraft AI',
+    readTime: '5 min read',
+    tags: ['Construction', 'Invoicing', 'Cash Flow', 'AI Automation'],
+    content: `
+<p>Ask a contractor when they actually sent the invoice for last week's finished job, not when they meant to. The honest answer is usually a few days after the crew packed up, sometimes longer, because invoicing happens after the real work is done, not during it.</p>
+
+<p>That gap feels small on any single job. Across a full month of jobs, it is the difference between cash sitting in a client's account and cash sitting in yours.</p>
+
+<h2>The Invoice Sits Behind Everything Else</h2>
+
+<p>Nobody runs a crew because they love paperwork. Site work, change orders, and the next day's schedule all beat billing for attention, so the invoice gets pushed to whenever there is a quiet evening. A text with a rough total, or a handwritten number on a job ticket, often stands in for a real invoice until someone gets around to formalizing it.</p>
+
+<p>Most payment terms do not start the clock on the day the work finished. They start on the day the invoice goes out. Every day you delay sending it is a day added to how long you wait to get paid, on top of whatever net terms you already offered.</p>
+
+<h2>Run the Math on Your Own Invoice Lag</h2>
+
+<p>Pull your last ten completed jobs and compare the date the crew finished to the date the invoice actually went out. For most shops that gap is not zero. Multiply that average lag, in days, across your typical monthly job volume and your average invoice amount, and you get a rough picture of how much cash is parked in that delay at any given time, money you have already earned but have not yet asked for.</p>
+
+<p>You do not need an outside study to see this. It is sitting in your own records, and it is usually bigger than owners expect once they actually look.</p>
+
+<h2>A Clean Invoice Also Heads Off the Back-and-Forth</h2>
+
+<p>A vague total invites questions. A client who gets a one-line number for "foundation work, $4,200" is more likely to call and ask what that covers than one who gets an itemized breakdown of labor, materials, and line items they can check against what they watched happen on site.</p>
+
+<p>Our <a href="/construction/demo/invoice">AI invoice generator demo</a> shows what that looks like in practice. You walk through the client's information, add line items with quantity and rate the same way you would price the job out loud, and it builds a polished, branded invoice you can review and send or print on the spot, before you leave the site or sit down at the kitchen table that night.</p>
+
+<h2>It Does Not Replace Your Bookkeeping</h2>
+
+<p>This is not an accounting system, and it will not file your taxes or reconcile your books. What it does is shrink the time between "the job is done" and "the client has a real invoice in hand," which is the part that is easiest to let slip when you are busy running jobs instead of running an office.</p>
+
+<p>The crews that get paid fastest are rarely the ones who negotiate the best terms. They are the ones who send the invoice the same day the work wraps, every time, without it depending on whether someone remembers to do it that night.</p>
+
+<h2>Where to Start</h2>
+
+<p>If you already know your invoice lag is costing you real weeks of cash flow, start there before touching anything else. It is the fastest change to make because it does not require new software for your whole office, just a faster way to turn a finished job into a bill that goes out the same day.</p>
+
+<p>Take a look at <a href="/construction">how AI fits into the rest of a construction company's workflow</a>, from the first lead to the final invoice, or jump straight into the demo and build one with a real job's numbers.</p>
+
+<hr />
+<div style="background: #f0f9ff; border-radius: 8px; padding: 20px; margin-top: 24px;">
+  <strong>Ready to stop losing weeks between job done and invoice sent?</strong>
+  <p style="margin: 8px 0;">See how a branded, itemized invoice goes out the same day the crew finishes, no accounting software required.</p>
+  <a href="https://calendly.com/mutaaf" target="_blank" rel="noopener noreferrer">Book a Free AI Audit</a> · <a href="/construction/demo">Try Our Live Demos</a>
+</div>
+`,
+  },
+  {
     slug: 'ai-event-planners-post-event-reviews-referrals-2026',
     title: 'How Event Planners Turn a Great Event Into a 5-Star Review',
     description: 'A client who loved their event will usually forget to leave a review. Here is how AI closes that gap with a timed, automated check-in.',
