@@ -52,6 +52,55 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'ai-property-managers-vacancy-inquiry-response-2026',
+    title: 'Why Your Vacant Rental Units Sit Empty Longer Than They Should',
+    description: "Rental inquiries that go unanswered after hours lose tenants to the next listing. Here's how AI lead response keeps vacant units filling faster.",
+    date: '2026-12-16',
+    author: 'DigitalCraft AI',
+    readTime: '5 min read',
+    tags: ['Property Management', 'Lead Response', 'Real Estate', 'AI Automation'],
+    content: `
+<p>A renter messages your leasing office at 9pm on a Saturday about a vacant two-bedroom. By the time someone replies Monday morning, that renter has already toured two other units and put down a deposit on one of them.</p>
+
+<p>This is not a story about one slow weekend. It is how most vacancies actually get filled, or do not. Someone searching for an apartment rarely inquires about a single listing. They message several at once, tour whichever ones respond and schedule first, and stop looking the moment they find something they like. The property manager who replies first usually gets the tour. The one who runs a good tour usually gets the application.</p>
+
+<h2>The Window Is Shorter Than Your Office Hours</h2>
+
+<p>Leasing offices run on business hours, but rental searches do not. People browse listings in the evening after work, on weekends, and especially right when a new unit first posts, which is often when inquiry volume is highest. A property manager checking the inbox once in the morning and once before leaving is missing most of that window, every single day.</p>
+
+<p>It gets worse during a renewal cycle or a multi-unit turnover, when several vacancies compete for the same office staff who are also fielding maintenance calls, showings already on the calendar, and current tenants. Rental inquiries are the easiest thing to let slide, because nothing breaks when they do. A unit just stays vacant a little longer, and nobody notices exactly why.</p>
+
+<h2>Count What a Few Days of Vacancy Actually Costs</h2>
+
+<p>Pull your own numbers before deciding whether this is worth fixing. Look at how many inquiries came in last weekend after your office closed Friday, and how many of those people you actually reached before Monday. Then look at how many days a unit typically sits vacant between being move-in ready and a lease actually starting. Multiply that vacancy stretch by your average daily rent for a comparable unit, and you have a real number, calculated from your own rent roll, not a generic industry claim.</p>
+
+<p>That number is what a slower reply time is quietly costing you on every unit that turns over this year. It is the same math behind most of the <a href="/ai-for-property-managers">AI tools built for property managers</a>: small gains at the top of the funnel add up once they run without someone having to remember to do them.</p>
+
+<h2>What an AI Leasing Responder Actually Does</h2>
+
+<p>An <a href="/realestate/demo/lead-responder">AI lead responder</a> built for property management answers a rental inquiry the moment it arrives, by text, chat widget, or missed call, at 9pm on a Saturday or 9am on a Tuesday. It pulls the real details for that specific unit (rent, available date, pet policy, parking, lease length) and answers the questions almost every renter asks before they will agree to a tour. Then it offers open tour times right inside the conversation and books the renter onto your leasing calendar, so your team wakes up to a scheduled tour instead of a backlog of messages to return.</p>
+
+<p>Nobody on your staff has to drop what they are doing to make this happen. The conversation runs whether your office is open, closed, or short-staffed that week.</p>
+
+<h2>Screen Before the Tour, Not After</h2>
+
+<p>The same conversation can walk through your own qualifying questions, move-in date, income range, pet situation, occupancy limits, before a tour ever gets scheduled. That does not replace your actual application and screening process. It means the person showing up for a tour already fits what you are looking for, so your leasing staff spends tour slots on people likely to apply instead of discovering a mismatch after the fact.</p>
+
+<h2>Start With Your Slowest Listings</h2>
+
+<p>You do not need to automate every unit in the portfolio on day one. Pick the listings that have been sitting the longest, the ones generating plenty of inquiries but few booked tours, and route those first. Once you can see tour-to-lease time shrinking on those units, expand to the rest.</p>
+
+<p>A vacant unit does not cost you anything while it sits there empty. It costs you every day it stays that way instead of moving toward a signed lease. That gap is usually not about the unit itself. It is about how fast someone on the other end of that inquiry gets a real answer.</p>
+
+<hr />
+<div style="background: #f0f9ff; border-radius: 8px; padding: 20px; margin-top: 24px;">
+  <strong>Ready to stop losing renters to slow replies?</strong>
+  <p style="margin: 8px 0;">See how an AI leasing responder answers inquiries, books tours, and pre-screens renters around the clock.</p>
+  <a href="https://calendly.com/mutaaf" target="_blank" rel="noopener noreferrer">Book a Free AI Audit</a> · <a href="/realestate/demo">Try Our Live Demos</a>
+</div>
+`,
+  },
+  {
     slug: 'ai-construction-invoice-generator-faster-payment',
     title: "The Invoice Delay That's Quietly Draining Your Cash Flow",
     description: "Contractors finish the job, then sit on the invoice for days. Here's how instant, branded invoicing closes that gap and speeds up payment.",
