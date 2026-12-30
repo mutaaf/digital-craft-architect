@@ -52,6 +52,52 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'ai-pest-control-review-management-reputation',
+    title: 'Why Pest Control Companies Live or Die by Reviews',
+    description: 'Pest control is a trust purchase before it is a price purchase. See how AI timing fixes the gap between a good job and an asked-for review.',
+    date: '2026-12-30',
+    author: 'DigitalCraft AI',
+    readTime: '5 min read',
+    tags: ['Pest Control', 'Reviews', 'AI Automation'],
+    content: `
+<p>Nobody searches for a pest control company until they have a problem they want gone. At that moment, they are not comparing brand names. They are scrolling through recent reviews on their phone, looking for someone else who had ants or mice or termites and came out the other side happy.</p>
+
+<p>That makes your review count and your review recency the actual storefront for a huge share of your new business. A technician can do flawless work on a Tuesday afternoon, and if nobody asks the homeowner to say so anywhere public, that job contributes nothing to the next search result.</p>
+
+<h2>The ask gets lost in the truck</h2>
+
+<p>Most pest control reviews never happen because asking is left to memory. A technician finishes a treatment, the homeowner signs on a tablet, and everyone moves on to the next stop on a route that might have a dozen more jobs that day. Asking for a review out loud, on the doorstep, right after someone just had strangers in their crawl space, is an awkward moment to add to an already full day.</p>
+
+<p>Even when a tech does remember, timing matters more than most owners think. A review request sent the moment service is marked complete catches someone while the relief is still fresh, before they have moved on to dinner or forgotten the appointment happened at all. A request that goes out two days later, if it goes out at all, is competing with everything else in that person's week.</p>
+
+<h2>What automated timing actually changes</h2>
+
+<p>An AI follow-up system watches for the signal that matters, which is the job being closed out in your scheduling or service software, and sends the review request within minutes instead of whenever someone remembers. No technician has to interrupt their day to type a text. No office manager has to run a weekly list of "who did we treat and did we ask them."</p>
+
+<p>It also tailors the ask to what actually happened. A one-time wasp nest removal and a quarterly pest prevention plan are different relationships, and the message should read that way. Someone who just got a same-day emergency response for a rodent problem is a different kind of grateful than someone on their third routine treatment, and a request that acknowledges that context gets a better response than a generic "please review us" blast.</p>
+
+<p>Run the arithmetic on your own numbers. If you complete 40 jobs a week and currently convert a small fraction of those into public reviews because asking depends on a tech remembering, raising that conversion rate even modestly compounds every month, because each new review strengthens the next search result a worried homeowner sees.</p>
+
+<h2>Reviews protect you from one bad week</h2>
+
+<p>Every pest control company eventually has a rough appointment. A callback that should not have happened, a tech who was short with someone, a treatment that did not fully take on the first pass. One negative review from that week does real damage if it is the only recent thing a prospect sees.</p>
+
+<p>A steady stream of recent, specific positive reviews does not erase the bad one, but it puts it in proportion. A large base of recent five-star reviews with one complaint mixed in reads as a company that handles an occasional miss well. A thin review history where one of the only reviews is bad reads as a coin flip, and that is the impression a worried homeowner walks away with.</p>
+
+<h2>Where this fits with the rest of your lead flow</h2>
+
+<p>Review generation works best next to the other half of the funnel, which is answering the phone or the inquiry form fast when someone has pests right now and is deciding who to call. You can see the <a href="/ai-for-pest-control">AI tools built for pest control companies</a> as a set, or test how a follow-up conversation actually sounds with the <a href="/homeservices/demo/voice-followup">voice follow-up demo</a> against a real company profile.</p>
+
+<p>Neither piece replaces good technicians doing good work. What they replace is the part of the business that depended on someone remembering to ask at the right moment, every single time, on top of everything else their day already demands.</p>
+<hr />
+<div style="background: #f0f9ff; border-radius: 8px; padding: 20px; margin-top: 24px;">
+  <strong>Ready to turn finished jobs into reviews automatically?</strong>
+  <p style="margin: 8px 0;">See how AI follow-up catches the moment right after service, every time, without adding a task to your team's day.</p>
+  <a href="https://calendly.com/mutaaf" target="_blank" rel="noopener noreferrer">Book a Free AI Audit</a> · <a href="/homeservices/demo">Try Our Live Demos</a>
+</div>
+`,
+  },
+  {
     slug: 'ai-auto-repair-shops-instant-estimates-2026',
     title: 'Win the Estimate Before the Customer Calls Three More Shops',
     description: 'Every auto repair estimate call you answer slowly is a customer calling your competitor next. See how AI quotes instantly from your real pricing.',
